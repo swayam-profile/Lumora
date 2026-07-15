@@ -1,1427 +1,2029 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lumora — Academic Intelligence Platform</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Michroma&display=swap" rel="stylesheet">
+<title>FRCC – Food Regulation and Compliance Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-:root {
-  --gold: #C9A96E;
-  --gold-muted: #D4C4A8;
-  --gold-light: #F5F0E8;
-  --gold-dark: #8B7355;
-  --zovac-red: #E53935;
-  --ink: #0C0C0E;
-  --ink-soft: #1A1A1E;
-  --charcoal: #2D2D33;
-  --stone: #6B6B73;
-  --mist: #9A9AA2;
-  --pearl: #F7F6F2;
-  --cream: #FDFCF8;
-  --white: #FFFFFF;
-  --border: rgba(201, 169, 110, 0.15);
-  --border-light: rgba(0,0,0,0.06);
-}
+  :root {
+    --navy:      #1a3c6e;
+    --navy-dark: #122b52;
+    --navy-mid:  #1e4a85;
+    --alice:     #f0f8ff;
+    --alice-mid: #e0f0ff;
+    --white:     #ffffff;
+    --offwhite:  #f8fafc;
+    --gold:      #c49a00;
+    --gold-lt:   #e8c840;
+    --text:      #2d3748;
+    --text-light:#637080;
+    --border:    #d8e8f5;
+    --green:     #2e7d32;
+    --shadow:    0 4px 24px rgba(26,60,110,0.10);
+    --shadow-lg: 0 8px 40px rgba(26,60,110,0.15);
+    --radius:    10px;
+    --radius-lg: 16px;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body:    'Nunito', sans-serif;
+    --font-ui:      'Nunito Sans', sans-serif;
+    /* Base font scale: 25% larger than original (original ~16px → 20px) */
+    --base-font: 20px;
+  }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--cream);
-  color: var(--ink);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--text);
+    font-size: var(--base-font);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
 
-/* ─── Animations ─── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(60px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes breathe {
-  0%, 100% { transform: scale(1); opacity: 0.4; }
-  50% { transform: scale(1.05); opacity: 0.6; }
-}
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0); }
-  33% { transform: translate(30px, -30px); }
-  66% { transform: translate(-20px, 20px); }
-}
-@keyframes lineGrow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
+  /* ===== TOP UTILITY BAR — UNCHANGED (kept exactly as original) ===== */
+  .utility-bar {
+    background: var(--navy-dark);
+    color: #d0e4f7;
+    font-family: var(--font-ui);
+    font-size: 1.16rem;
+    font-weight: 500;
+    padding: 0 3.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.38rem;
+    min-height: 58px;
+    letter-spacing: 0.01em;
+  }
+  .utility-left { display: flex; gap: 2.2rem; align-items: center; flex-wrap: wrap; }
+  .utility-left a, .utility-left span {
+    display: flex; align-items: center; gap: 0.55rem; color: #c8dcf0;
+    transition: color .2s;
+  }
+  .utility-left a:hover { color: var(--gold-lt); }
+  .utility-right { display: flex; gap: 0.76rem; align-items: center; flex-wrap: wrap; }
+  .util-btn {
+    background: rgba(255,255,255,0.10);
+    color: #d0e4f7;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 7px;
+    padding: 6px 17px;
+    font-size: 1.10rem;
+    font-family: var(--font-ui);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+    letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 0.48rem;
+  }
+  .util-btn:hover { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+  .util-btn-internship { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+  .util-btn-internship:hover { background: #d97706; color: #fff; border-color: #d97706; }
+  .util-btn-jobs { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .util-btn-jobs:hover { background: #15803d; color: #fff; border-color: #15803d; }
+  .util-btn-lms { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .util-btn-lms:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .util-btn-podcast { background: #9333ea; color: #fff; border-color: #9333ea; }
+  .util-btn-podcast:hover { background: #7e22ce; color: #fff; border-color: #7e22ce; }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.stagger-1 { transition-delay: 0.1s; }
-.stagger-2 { transition-delay: 0.2s; }
-.stagger-3 { transition-delay: 0.3s; }
-.stagger-4 { transition-delay: 0.4s; }
+  /* ===== MAIN NAVBAR — scaled up 12%, logo left+15% bigger, text bolder+15% bigger ===== */
+  .navbar {
+    background: #BBE5FB;
+    border-bottom: 2px solid var(--alice-mid);
+    position: sticky; top: 0; z-index: 900;
+    box-shadow: 0 2px 16px rgba(26,60,110,0.07);
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+    will-change: transform;
+  }
+  .navbar--hidden { transform: translateY(-100%); }
+  .navbar-inner {
+    max-width: 98%;
+    margin: 0 auto;
+    padding: 0 0.5rem 0 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 96px; /* 12% larger than 80px */
+  }
+  /* Logo pushed to far left */
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.85rem; cursor: pointer;
+    margin-left: 0.25rem;
+    flex-shrink: 0;
+  }
+  .nav-logo img { height: 80px; width: auto; object-fit: contain; } /* 15% bigger than 64px */
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .nav-logo-text .brand-name {
+    font-family: var(--font-ui); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy-mid); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 1px; opacity: 0.85;
+  }
+  .nav-logo-text .brand-full {
+    font-size: 1.36rem; /* 15% bigger than 1.08rem */
+    font-family: var(--font-display); color: var(--navy-dark);
+    font-weight: 900; /* bolder */
+    letter-spacing: 0.01em; line-height: 1.15;
+  }
+  .nav-logo-text .brand-hindi {
+    font-size: 1.00rem; /* 15% bigger than 0.82rem */
+    font-family: var(--font-body); color: var(--text-light);
+    font-weight: 700; /* bolder */
+    letter-spacing: 0.02em; margin-top: 2px;
+  }
 
-/* ─── Navigation ─── */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  padding: 1.5rem 3rem;
-  display: flex; align-items: center; justify-content: space-between;
-  transition: all 0.4s ease;
-}
-.nav.scrolled {
-  background: rgba(253, 252, 248, 0.92);
-  backdrop-filter: blur(24px) saturate(1.2);
-  border-bottom: 1px solid var(--border-light);
-  padding: 1rem 3rem;
-}
-.nav-brand {
-  display: flex; align-items: center; gap: 0.75rem;
-}
-.zovac-mini {
-  font-family: 'Michroma', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--stone);
-  text-decoration: none;
-  display: flex; align-items: center;
-  gap: 0.2rem;
-}
-.zovac-mini .dot {
-  width: 4px; height: 4px;
-  background: var(--zovac-red);
-  border-radius: 50%;
-  display: inline-block;
-}
-.nav-links {
-  display: flex; gap: 2.5rem; align-items: center;
-}
-.nav-links a {
-  text-decoration: none;
-  color: var(--stone);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: color 0.3s;
-  position: relative;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-links a::after {
-  content: ''; position: absolute; bottom: -6px; left: 0;
-  width: 0; height: 1px; background: var(--gold);
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.nav-links a:hover::after { width: 100%; }
-.nav-cta {
-  background: var(--ink); color: #ffffff !important;
-  padding: 0.6rem 1.4rem; border-radius: 6px;
-  font-size: 0.8rem; font-weight: 600;
-  text-decoration: none; letter-spacing: 0.01em;
-  transition: all 0.3s;
-}
-.nav-cta:hover {
-  background: var(--gold); color: var(--ink);
-}
+  .nav-links { display: flex; align-items: center; gap: 0.15rem; }
+  .nav-item { position: relative; }
+  .nav-link {
+    font-family: var(--font-ui);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--navy);
+    padding: 0.6rem 0.95rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.28rem;
+    transition: background .18s, color .18s;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .nav-link:hover, .nav-link.active { background: var(--alice); color: var(--navy-mid); }
 
-/* ─── Hero ─── */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
-  padding: 8rem 2rem 4rem;
-}
-.hero-bg-shapes {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-}
-.hero-shape {
-  position: absolute; border-radius: 50%;
-  filter: blur(100px); opacity: 0.35;
-}
-.hero-shape.s1 {
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, var(--gold-muted) 0%, transparent 70%);
-  top: -10%; right: -10%;
-  animation: drift 20s ease-in-out infinite;
-}
-.hero-shape.s2 {
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
-  bottom: -5%; left: -5%;
-  animation: drift 15s ease-in-out infinite reverse;
-}
-.hero-shape.s3 {
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(201,169,110,0.3) 0%, transparent 70%);
-  top: 40%; left: 30%;
-  animation: breathe 8s ease-in-out infinite;
-}
+  .nav-link-internship {
+    font-family: var(--font-ui); font-size: 0.94rem; font-weight: 800; color: #fff;
+    background: #f59e0b; padding: 0.6rem 0.95rem; border-radius: 6px; cursor: pointer;
+    display: flex; align-items: center; gap: 0.28rem;
+    transition: background .18s, color .18s; letter-spacing: 0.01em; white-space: nowrap; border: none;
+  }
+  .nav-link-internship:hover { background: #d97706; color: #fff; }
 
-.hero-content {
-  text-align: center; position: relative; z-index: 1;
-  max-width: 800px;
-}
-.hero-logo {
-  width: 180px; height: 180px;
-  border-radius: 32px;
-  object-fit: cover;
-  margin-bottom: 2.5rem;
-  box-shadow: 0 32px 64px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
-  animation: gentleFloat 6s ease-in-out infinite;
-}
-.hero h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  margin-bottom: 1.25rem;
-}
-.hero h1 .line {
-  display: block;
-}
-.hero-tagline {
-  font-size: clamp(1rem, 2vw, 1.35rem);
-  color: var(--stone);
-  font-weight: 400;
-  line-height: 1.6;
-  max-width: 560px;
-  margin: 0 auto 2.5rem;
-  letter-spacing: -0.01em;
-}
-.hero-tagline strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-.hero-cta-row {
-  display: flex; gap: 1rem; justify-content: center;
-}
-.btn-main {
-  background: var(--ink); color: var(--white);
-  padding: 1rem 2.25rem; border-radius: 8px;
-  font-size: 0.9rem; font-weight: 600;
-  text-decoration: none; letter-spacing: 0.01em;
-  transition: all 0.3s; border: none; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-}
-.btn-main:hover {
-  background: var(--gold); color: var(--ink);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(201,169,110,0.25);
-}
-.btn-ghost {
-  background: transparent; color: var(--ink);
-  padding: 1rem 2.25rem; border-radius: 8px;
-  font-size: 0.9rem; font-weight: 600;
-  text-decoration: none; letter-spacing: 0.01em;
-  transition: all 0.3s; border: 1px solid var(--border-light);
-  cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
-}
-.btn-ghost:hover {
-  border-color: var(--gold);
-  background: rgba(201,169,110,0.04);
-}
+  .nav-link .chevron { font-size: 0.65rem; transition: transform .2s; }
+  .nav-item:hover .chevron { transform: rotate(180deg); }
 
-/* ─── Section Base ─── */
-.section {
-  padding: 8rem 3rem; max-width: 1100px; margin: 0 auto;
-}
-.section-narrow { max-width: 900px; }
-.section-wide { max-width: 1200px; }
+  .dropdown {
+    position: absolute; top: calc(100% + 6px); left: 0;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    min-width: 240px; opacity: 0; visibility: hidden;
+    transform: translateY(-8px); transition: all .22s; z-index: 1000; overflow: hidden;
+  }
+  .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown-item {
+    padding: 0.75rem 1.2rem; font-size: 1rem; font-family: var(--font-ui); font-weight: 500;
+    color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+    transition: background .15s, color .15s; border-bottom: 1px solid #f0f4f8;
+  }
+  .dropdown-item:last-child { border-bottom: none; }
+  .dropdown-item:hover { background: var(--alice); color: var(--navy); }
+  .dropdown-item i { width: 16px; text-align: center; color: var(--navy-mid); font-size: 0.9rem; }
 
-.section-label {
-  font-size: 0.7rem; font-weight: 600;
-  letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--gold-dark); margin-bottom: 1.25rem;
-  display: block;
-}
-.section-title {
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  font-weight: 800; line-height: 1.15;
-  letter-spacing: -0.03em; margin-bottom: 1.25rem;
-}
-.section-body {
-  font-size: 1.125rem; color: var(--stone);
-  line-height: 1.7; max-width: 640px;
-}
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { width: 26px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: .25s; }
 
-/* ─── Editorial Text Block ─── */
-.editorial {
-  background: var(--white);
-  position: relative;
-}
-.editorial .section-title {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.1;
-  margin-bottom: 2rem;
-}
-.editorial-lead {
-  font-size: 1.35rem; color: var(--charcoal);
-  line-height: 1.7; font-weight: 400;
-  margin-bottom: 2rem; letter-spacing: -0.01em;
-}
-.editorial-body {
-  font-size: 1.05rem; color: var(--stone);
-  line-height: 1.8; max-width: 640px;
-}
-.editorial-body p + p { margin-top: 1.25rem; }
+  /* ===== PAGE SYSTEM ===== */
+  .page { display: none; animation: fadeIn .35s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
 
-/* ─── Divider ─── */
-.divider {
-  width: 60px; height: 2px; background: var(--gold);
-  margin: 3rem 0;
-}
+  /* ===== HERO SLIDESHOW ===== */
+  .hero-slideshow {
+    position: relative; width: 100%; overflow: hidden;
+    background: var(--navy-dark); line-height: 0;
+  }
+  .slide { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transition: opacity 1s ease; z-index: 1; pointer-events: none; }
+  .slide.active { position: relative; opacity: 1; z-index: 2; pointer-events: auto; }
+  .slide img { width: 100%; height: auto; display: block; object-position: center; }
+  .slide-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(18,43,82,0.38) 0%, rgba(18,43,82,0.08) 55%, transparent 100%);
+    z-index: 3;
+  }
+  .slideshow-nav { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+  .slide-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; transition: background .3s, transform .3s; border: none; }
+  .slide-dot.active { background: var(--gold-lt); transform: scale(1.3); }
+  .slideshow-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 50%; width: 46px; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1rem; cursor: pointer; z-index: 10;
+    transition: background .2s; backdrop-filter: blur(4px);
+  }
+  .slideshow-arrow:hover { background: rgba(255,255,255,0.30); }
+  .arrow-prev { left: 16px; }
+  .arrow-next { right: 16px; }
 
-/* ─── Philosophy ─── */
-.philosophy {
-  background: var(--pearl);
-}
-.phil-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-  align-items: start;
-}
-.phil-col h3 {
-  font-size: 1.1rem; font-weight: 700; color: var(--ink);
-  margin-bottom: 1.5rem; letter-spacing: -0.01em;
-}
-.phil-col h3 span {
-  display: block; font-size: 0.7rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.15em;
-  color: var(--mist); margin-bottom: 0.5rem;
-}
-.phil-list {
-  list-style: none;
-}
-.phil-list li {
-  padding: 1rem 0; border-bottom: 1px solid var(--border-light);
-  font-size: 0.95rem; color: var(--stone); line-height: 1.6;
-  display: flex; align-items: flex-start; gap: 0.875rem;
-}
-.phil-list li:last-child { border-bottom: none; }
-.phil-icon {
-  width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;
-}
-.phil-icon.cross { color: var(--mist); }
-.phil-icon.check { color: var(--gold-dark); }
+  /* ===== STATS STRIP — REMOVED (display:none) ===== */
+  .stats-strip { display: none; }
 
-/* ─── Ecosystem ─── */
-.eco-tabs {
-  display: flex; gap: 0; margin-bottom: 4rem;
-  border-bottom: 1px solid var(--border-light);
-}
-.eco-tab {
-  padding: 1rem 2rem; background: none; border: none;
-  font-family: inherit; font-size: 0.85rem; font-weight: 600;
-  color: var(--mist); cursor: pointer; transition: all 0.3s;
-  position: relative; letter-spacing: 0.01em;
-}
-.eco-tab:hover { color: var(--ink); }
-.eco-tab.active {
-  color: var(--ink);
-}
-.eco-tab.active::after {
-  content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
-  height: 2px; background: var(--gold);
-  animation: lineGrow 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.eco-panel {
-  display: none;
-  grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
-}
-.eco-panel.active {
-  display: grid;
-  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.eco-text h3 {
-  font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;
-  letter-spacing: -0.02em;
-}
-.eco-text p {
-  font-size: 1.05rem; color: var(--stone); line-height: 1.7;
-  margin-bottom: 2rem;
-}
-.eco-features {
-  list-style: none;
-}
-.eco-features li {
-  padding: 0.875rem 0; padding-left: 2rem;
-  position: relative; font-size: 0.95rem;
-  color: var(--charcoal); line-height: 1.6;
-  border-bottom: 1px solid var(--border-light);
-}
-.eco-features li::before {
-  content: ''; position: absolute; left: 0; top: 1.15rem;
-  width: 6px; height: 6px; background: var(--gold);
-  border-radius: 50%;
-}
-.eco-features li:last-child { border-bottom: none; }
+  /* ===== CONTAINER ===== */
+  .container { max-width: 95%; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 4rem 0; }
+  .section-sm { padding: 2.5rem 0; }
+  .section-alt { background: var(--offwhite); }
+  .section-alice { background: var(--alice); }
 
-.eco-visual {
-  position: relative;
-}
-.eco-card {
-  background: var(--white);
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.04), 0 0 0 1px var(--border-light);
-}
-.eco-card-row {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 1rem 0; border-bottom: 1px solid var(--border-light);
-}
-.eco-card-row:last-child { border-bottom: none; }
-.eco-avatar {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-  display: flex; align-items: center; justify-content: center;
-  color: white; font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
-}
-.eco-avatar.blue { background: linear-gradient(135deg, #6B8CAE 0%, #4A6B8A 100%); }
-.eco-avatar.green { background: linear-gradient(135deg, #7CAE7C 0%, #5A8A5A 100%); }
-.eco-avatar.rose { background: linear-gradient(135deg, #C98B8B 0%, #A86B6B 100%); }
-.eco-card-info h4 { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
-.eco-card-info p { font-size: 0.8rem; color: var(--mist); margin-top: 0.15rem; }
-.eco-card-badge {
-  margin-left: auto; font-size: 0.75rem; font-weight: 600;
-  padding: 0.3rem 0.75rem; border-radius: 4px;
-}
-.badge-green { background: rgba(34,197,94,0.08); color: #2D7A3E; }
-.badge-amber { background: rgba(245,158,11,0.08); color: #B45309; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-ui); font-size: 0.95rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--navy-mid);
+    background: var(--alice-mid); padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 0.9rem; border: 1px solid var(--border);
+  }
+  .section-title { font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; color: var(--navy-dark); line-height: 1.25; margin-bottom: 0.6rem; }
+  .section-title span { color: var(--navy-mid); }
+  .section-subtitle { font-size: 1.3rem; color: var(--text-light); max-width: 640px; line-height: 1.75; }
+  .section-head { margin-bottom: 2.5rem; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-subtitle { margin: 0 auto; }
+  .title-line { width: 52px; height: 3px; background: linear-gradient(90deg, var(--navy), var(--gold)); border-radius: 2px; margin: 0.7rem 0 1rem; }
+  .title-line.center { margin: 0.7rem auto 1rem; }
 
-/* ─── Modules ─── */
-.modules {
-  background: var(--white);
-}
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border-light);
-  border-radius: 16px; overflow: hidden;
-}
-.module-cell {
-  background: var(--white);
-  padding: 2.5rem 2rem;
-  transition: all 0.4s ease;
-  cursor: default;
-}
-.module-cell:hover {
-  background: var(--cream);
-}
-.module-num {
-  font-size: 0.65rem; font-weight: 700;
-  letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--gold-dark); margin-bottom: 1rem;
-}
-.module-cell h3 {
-  font-size: 1.1rem; font-weight: 700;
-  letter-spacing: -0.01em; margin-bottom: 0.75rem;
-}
-.module-cell p {
-  font-size: 0.9rem; color: var(--stone); line-height: 1.6;
-}
+  /* ===== ABOUT ===== */
+  .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-img-main { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; height: 360px; max-height: 360px; background: var(--alice); }
+  .about-badge-box { position: absolute; bottom: -20px; right: -20px; background: var(--navy); color: white; border-radius: var(--radius); padding: 1.2rem 1.5rem; text-align: center; box-shadow: var(--shadow); }
+  .about-img-wrap { position: relative; }
+  .about-badge-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+  .about-badge-lbl { font-size: 0.9rem; font-family: var(--font-ui); color: rgba(255,255,255,0.7); margin-top: 3px; }
+  .value-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  .value-pill { display: flex; align-items: center; gap: 0.4rem; font-size: 1.0rem; font-family: var(--font-ui); font-weight: 700; color: var(--navy); background: var(--alice); border: 1px solid var(--border); padding: 7px 16px; border-radius: 20px; }
+  .value-pill i { color: var(--green); font-size: 0.9rem; }
 
-/* ─── Intelligence ─── */
-.intel {
-  background: var(--ink);
-  color: var(--white);
-  position: relative; overflow: hidden;
-}
-.intel .section-label { color: var(--gold-muted); }
-.intel .section-title { color: var(--white); }
-.intel .section-body { color: rgba(255,255,255,0.55); }
-.intel-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
-  margin-top: 4rem;
-}
-.intel-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 16px; padding: 2.5rem;
-  transition: all 0.4s ease;
-}
-.intel-card:hover {
-  background: rgba(255,255,255,0.06);
-  border-color: rgba(201,169,110,0.2);
-  transform: translateY(-4px);
-}
-.intel-card .icon-wrap {
-  width: 48px; height: 48px;
-  background: rgba(201,169,110,0.1);
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 1.5rem;
-}
-.intel-card .icon-wrap svg {
-  width: 22px; height: 22px; color: var(--gold);
-}
-.intel-card h3 {
-  font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem;
-  letter-spacing: -0.01em;
-}
-.intel-card p {
-  font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.6;
-}
+  /* ===== SERVICE GRID ===== */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 
-/* ─── AI Section ─── */
-.ai-section {
-  background: var(--cream);
-}
-.ai-showcase {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
-  align-items: center; margin-bottom: 5rem;
-}
-.ai-showcase:last-child { margin-bottom: 0; }
-.ai-showcase.reverse { direction: rtl; }
-.ai-showcase.reverse > * { direction: ltr; }
+  /* ===== SERVICE CARDS ===== */
+  .service-card-compact {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1.6rem 1.5rem; transition: all .25s; cursor: pointer;
+    display: flex; flex-direction: column; gap: 0.5rem; border-top: 3px solid var(--navy-mid);
+  }
+  .service-card-compact:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-top-color: var(--gold); }
+  .service-card-compact .scc-icon { width: 48px; height: 48px; background: var(--alice); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--navy-mid); font-size: 1.2rem; border: 1px solid var(--border); }
+  .service-card-compact .scc-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--navy-dark); }
+  .service-card-compact .scc-desc { font-size: 1.0rem; color: var(--text-light); line-height: 1.65; }
 
-.ai-visual {
-  position: relative;
-}
-.ai-frame {
-  background: var(--white);
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.06), 0 0 0 1px var(--border-light);
-  position: relative;
-}
-.ai-frame::before {
-  content: ''; position: absolute; top: -20px; right: -20px;
-  width: 100%; height: 100%; border-radius: 20px;
-  border: 1px solid var(--border); z-index: -1;
-}
-.ai-tag {
-  font-size: 0.65rem; font-weight: 700;
-  letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--gold-dark); margin-bottom: 1rem; display: block;
-}
-.ai-frame-text {
-  font-size: 0.95rem; color: var(--charcoal); line-height: 1.7;
-}
-.ai-frame-text strong { color: var(--ink); font-weight: 600; }
-.ai-frame-meta {
-  margin-top: 1.5rem; padding-top: 1rem;
-  border-top: 1px solid var(--border-light);
-  font-size: 0.8rem; color: var(--mist);
-  display: flex; align-items: center; gap: 0.5rem;
-}
-.ai-content h3 {
-  font-size: 1.75rem; font-weight: 800;
-  letter-spacing: -0.02em; margin-bottom: 1rem;
-}
-.ai-content p {
-  font-size: 1.05rem; color: var(--stone); line-height: 1.7;
-  margin-bottom: 1.5rem;
-}
-.ai-bullets {
-  list-style: none;
-}
-.ai-bullets li {
-  padding: 0.5rem 0; padding-left: 1.5rem;
-  position: relative; font-size: 0.9rem;
-  color: var(--charcoal);
-}
-.ai-bullets li::before {
-  content: ''; position: absolute; left: 0; top: 0.85rem;
-  width: 5px; height: 5px; background: var(--gold);
-  border-radius: 50%;
-}
+  /* ===== FEATURED SERVICE CARDS ===== */
+  .featured-services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 1.2rem; }
+  .featured-card {
+    border-radius: var(--radius-lg); overflow: hidden; position: relative;
+    cursor: pointer; transition: transform .25s, box-shadow .25s;
+    height: 280px; display: flex; align-items: flex-end; background: var(--navy-dark);
+  }
+  .featured-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .featured-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.92; }
+  .featured-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,25,55,0.96) 0%, rgba(10,25,55,0.55) 50%, rgba(10,25,55,0.15) 100%); z-index: 1; }
+  .featured-card-content { position: relative; z-index: 2; padding: 1.4rem 1.5rem; width: 100%; }
+  .featured-card-icon { font-size: 1.8rem; color: var(--gold-lt); margin-bottom: 0.5rem; }
+  .featured-card-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: white; line-height: 1.25; margin-bottom: 0.3rem; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+  .featured-card-sub { font-size: 1.0rem; color: rgba(255,255,255,0.88); font-family: var(--font-ui); font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
 
-/* ─── Pricing ─── */
-.pricing {
-  background: var(--pearl);
-}
-.pricing-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-  max-width: 900px; margin: 0 auto;
-}
-.price-card {
-  background: var(--white);
-  border-radius: 20px;
-  padding: 2.5rem;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.03);
-  border: 1px solid var(--border-light);
-  transition: all 0.4s ease;
-}
-.price-card:hover {
-  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
-  transform: translateY(-2px);
-}
-.price-card.featured {
-  border-color: var(--border);
-  position: relative;
-}
-.price-card.featured::before {
-  content: 'Recommended';
-  position: absolute; top: -1px; left: 2.5rem;
-  background: var(--gold); color: var(--ink);
-  padding: 0.4rem 1rem; font-size: 0.65rem;
-  font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; border-radius: 0 0 6px 6px;
-}
-.price-name {
-  font-size: 1.25rem; font-weight: 700;
-  letter-spacing: -0.01em; margin-bottom: 0.5rem;
-  margin-top: 0.5rem;
-}
-.price-desc {
-  font-size: 0.9rem; color: var(--stone); margin-bottom: 1.5rem;
-}
-.price-amount {
-  font-size: 2.75rem; font-weight: 800; color: var(--ink);
-  line-height: 1; margin-bottom: 0.25rem;
-  display: flex; align-items: flex-start; gap: 0.25rem;
-}
-.price-amount span {
-  font-size: 0.9rem; font-weight: 500; color: var(--mist);
-  margin-top: 0.4rem;
-}
-.price-period {
-  font-size: 0.8rem; color: var(--mist); margin-bottom: 2rem;
-}
-.price-features {
-  list-style: none; margin-bottom: 2rem;
-}
-.price-features li {
-  padding: 0.75rem 0;
-  font-size: 0.9rem; color: var(--charcoal);
-  display: flex; align-items: center; gap: 0.75rem;
-  border-bottom: 1px solid var(--border-light);
-}
-.price-features li:last-child { border-bottom: none; }
-.price-features .check {
-  width: 16px; height: 16px; color: var(--gold-dark); flex-shrink: 0;
-}
-.price-features .x {
-  width: 16px; height: 16px; color: var(--mist); opacity: 0.4; flex-shrink: 0;
-}
-.price-btn {
-  width: 100%; padding: 0.875rem; border-radius: 8px;
-  font-family: inherit; font-size: 0.9rem; font-weight: 600;
-  cursor: pointer; transition: all 0.3s; border: none;
-}
-.price-btn-outline {
-  background: transparent; color: var(--ink);
-  border: 1.5px solid var(--border-light);
-}
-.price-btn-outline:hover {
-  border-color: var(--gold); background: rgba(201,169,110,0.04);
-}
-.price-btn-solid {
-  background: var(--ink); color: var(--white);
-}
-.price-btn-solid:hover {
-  background: var(--gold); color: var(--ink);
-}
+  /* ===== MISSION VISION ===== */
+  .mv-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; position: relative; overflow: hidden; transition: box-shadow .25s; }
+  .mv-card:hover { box-shadow: var(--shadow-lg); }
+  .mv-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--navy), var(--gold)); }
+  .mv-card-icon { width: 56px; height: 56px; background: var(--alice); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--navy); margin-bottom: 1rem; border: 1px solid var(--border); }
+  .mv-card-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 0.8rem; }
+  .mv-card-text { font-size: 1.05rem; color: var(--text-light); line-height: 1.8; }
 
-/* ─── Offer ─── */
-.offer {
-  background: var(--ink-soft);
-  color: var(--white);
-  border-radius: 20px;
-  padding: 3rem; margin-top: 3rem;
-  text-align: center;
-  position: relative; overflow: hidden;
-}
-.offer h3 {
-  font-size: 1.5rem; font-weight: 800; margin-bottom: 0.75rem;
-  letter-spacing: -0.02em;
-}
-.offer p {
-  color: rgba(255,255,255,0.5); font-size: 0.95rem; margin-bottom: 2rem;
-}
-.offer-grid {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-.offer-item {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 12px; padding: 1.25rem 0.75rem;
-  font-size: 0.8rem; color: rgba(255,255,255,0.5);
-}
-.offer-item strong {
-  display: block; color: var(--gold); font-size: 0.95rem;
-  font-weight: 700; margin-bottom: 0.35rem;
-}
+  /* ===== BUTTONS ===== */
+  .btn-primary { background: var(--gold); color: var(--navy-dark); font-family: var(--font-ui); font-weight: 800; font-size: 1.1rem; padding: 0.9rem 2rem; border-radius: 6px; cursor: pointer; transition: background .2s, transform .18s; display: inline-flex; align-items: center; gap: 0.5rem; letter-spacing: 0.02em; border: none; }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+  .btn-outline-navy { background: transparent; color: var(--navy); border: 2px solid var(--navy); font-family: var(--font-ui); font-weight: 700; font-size: 1.1rem; padding: 0.88rem 1.8rem; border-radius: 6px; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-outline-navy:hover { background: var(--navy); color: white; }
+  .btn-submit { background: var(--navy); color: white; font-family: var(--font-ui); font-weight: 800; font-size: 1.1rem; padding: 0.9rem 2.2rem; border-radius: 7px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: background .2s, transform .18s; border: none; letter-spacing: 0.02em; }
+  .btn-submit:hover { background: var(--navy-mid); transform: translateY(-1px); }
 
-/* ─── Implementation ─── */
-.impl {
-  background: var(--white);
-}
-.impl-track {
-  display: flex; justify-content: space-between;
-  position: relative; margin-top: 3rem;
-}
-.impl-track::before {
-  content: ''; position: absolute; top: 24px; left: 5%; right: 5%;
-  height: 1px; background: linear-gradient(90deg, var(--gold-light), var(--gold-muted), var(--gold-light));
-}
-.impl-step {
-  flex: 1; text-align: center; position: relative; z-index: 1;
-  max-width: 180px;
-}
-.impl-dot {
-  width: 48px; height: 48px;
-  background: var(--white);
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.8rem; font-weight: 700; color: var(--gold-dark);
-  margin: 0 auto 1.25rem;
-  transition: all 0.3s ease;
-}
-.impl-step:hover .impl-dot {
-  background: var(--gold); color: var(--ink);
-  transform: scale(1.1);
-}
-.impl-step h4 {
-  font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem;
-}
-.impl-step p {
-  font-size: 0.8rem; color: var(--stone); line-height: 1.5;
-}
+  /* ===== PAGE BANNER ===== */
+  .page-banner { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, #2a5f9e 100%); color: white; padding: 3.2rem 2rem; position: relative; overflow: hidden; }
+  .page-banner::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .page-banner-inner { max-width: 95%; margin: 0 auto; position: relative; z-index: 1; }
+  .page-banner h1 { font-family: var(--font-display); font-size: 3rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .breadcrumb { font-size: 1.05rem; color: rgba(255,255,255,0.72); display: flex; align-items: center; gap: 0.4rem; }
+  .breadcrumb .sep { opacity: 0.5; }
+  .breadcrumb .current { color: var(--gold-lt); }
 
-/* ─── CTA ─── */
-.cta {
-  background: var(--ink);
-  color: var(--white);
-  text-align: center;
-  padding: 7rem 2rem;
-  position: relative; overflow: hidden;
-}
-.cta::before {
-  content: ''; position: absolute; top: -50%; left: -20%;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 60%);
-}
-.cta h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  font-weight: 800; line-height: 1.15;
-  letter-spacing: -0.03em; margin-bottom: 1rem;
-  position: relative; z-index: 1;
-}
-.cta p {
-  font-size: 1.15rem; color: rgba(255,255,255,0.45);
-  max-width: 520px; margin: 0 auto 2rem;
-  line-height: 1.6; position: relative; z-index: 1;
-}
-.cta-buttons {
-  display: flex; gap: 1rem; justify-content: center;
-  position: relative; z-index: 1;
-}
-.btn-gold {
-  background: var(--gold); color: var(--ink);
-  padding: 1rem 2.25rem; border-radius: 8px;
-  font-size: 0.9rem; font-weight: 600;
-  text-decoration: none; letter-spacing: 0.01em;
-  transition: all 0.3s; border: none; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-}
-.btn-gold:hover {
-  background: var(--gold-light); transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(201,169,110,0.2);
-}
-.btn-outline-light {
-  background: transparent; color: var(--white);
-  padding: 1rem 2.25rem; border-radius: 8px;
-  font-size: 0.9rem; font-weight: 600;
-  text-decoration: none; letter-spacing: 0.01em;
-  transition: all 0.3s; border: 1px solid rgba(255,255,255,0.15);
-  cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
-}
-.btn-outline-light:hover {
-  border-color: var(--gold); color: var(--gold);
-}
+  /* ===== CONTACT ===== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; }
+  .contact-info-card { background: var(--navy); color: white; border-radius: var(--radius-lg); padding: 2.2rem; }
+  .contact-info-card h3 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.4rem; }
+  .contact-info-card p { font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-bottom: 1.8rem; line-height: 1.7; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 1.3rem; }
+  .contact-detail-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.10); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; color: var(--gold-lt); }
+  .contact-detail-text { font-size: 1.05rem; color: rgba(255,255,255,0.82); line-height: 1.65; }
+  .contact-detail-text strong { display: block; color: white; margin-bottom: 2px; font-family: var(--font-ui); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-form-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.2rem; box-shadow: var(--shadow); }
+  .contact-form-card h3 { font-family: var(--font-display); font-size: 1.9rem; color: var(--navy-dark); margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label { display: block; font-size: 1.0rem; font-family: var(--font-ui); font-weight: 700; color: var(--text); margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+  .form-control { width: 100%; padding: 0.78rem 1rem; border: 1.5px solid var(--border); border-radius: 7px; font-family: var(--font-body); font-size: 1.05rem; color: var(--text); background: var(--offwhite); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .form-control:focus { border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(30,74,133,0.10); background: white; }
+  textarea.form-control { resize: vertical; min-height: 130px; }
 
-/* ─── Footer ─── */
-.footer {
-  background: var(--ink-soft);
-  color: rgba(255,255,255,0.6);
-  padding: 3rem; text-align: center;
-  border-top: 1px solid rgba(255,255,255,0.04);
-}
-.footer-brand {
-  display: flex; align-items: center; justify-content: center;
-  gap: 0.75rem; margin-bottom: 1rem;
-}
-.footer-brand img {
-  width: 48px; height: 48px; border-radius: 10px; opacity: 0.9;
-}
-.footer-brand span {
-  font-weight: 700; color: rgba(255,255,255,0.95); font-size: 1.1rem;
-}
-.footer-zovac {
-  font-family: 'Michroma', sans-serif;
-  font-size: 0.75rem; letter-spacing: 0.12em;
-  color: rgba(255,255,255,0.5); margin-top: 0.5rem;
-}
+  /* WhatsApp button */
+  .whatsapp-btn { background: #25D366; color: white; font-family: var(--font-ui); font-weight: 800; font-size: 1.1rem; padding: 0.9rem 1.8rem; border-radius: 7px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: background .2s, transform .18s; border: none; letter-spacing: 0.02em; text-decoration: none; }
+  .whatsapp-btn:hover { background: #128C7E; transform: translateY(-1px); }
 
-/* ─── Responsive ─── */
-@media (max-width: 900px) {
-  .nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  .section { padding: 5rem 1.5rem; }
-  .hero { padding: 6rem 1.5rem 3rem; }
-  .hero-logo { width: 120px; height: 120px; }
-  .phil-grid,
-  .eco-panel,
-  .ai-showcase,
-  .pricing-grid { grid-template-columns: 1fr; }
-  .eco-panel { gap: 2rem; }
-  .ai-showcase.reverse { direction: ltr; }
-  .intel-grid { grid-template-columns: 1fr; }
-  .modules-grid { grid-template-columns: 1fr; }
-  .impl-track { flex-direction: column; gap: 2rem; }
-  .impl-track::before { display: none; }
-  .impl-step { max-width: 100%; }
-  .offer-grid { grid-template-columns: repeat(2, 1fr); }
-  .cta-buttons { flex-direction: column; align-items: center; }
-}
+  /* Fixed WhatsApp floating button */
+  .whatsapp-float { position: fixed; bottom: 28px; right: 28px; background: #25D366; color: white; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; box-shadow: 0 4px 20px rgba(37,211,102,0.4); z-index: 800; cursor: pointer; transition: transform .2s, box-shadow .2s; text-decoration: none; }
+  .whatsapp-float:hover { transform: scale(1.12); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+
+  /* ===== TABS ===== */
+  .tabs { display: flex; gap: 0; flex-wrap: wrap; border-bottom: 2px solid var(--border); margin-bottom: 2rem; }
+  .tab-btn { font-family: var(--font-ui); font-size: 1.05rem; font-weight: 700; color: var(--text-light); padding: 0.9rem 1.4rem; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: color .18s, border-color .18s; display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn .3s ease; }
+  .service-detail-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+  .service-detail-img { width: 100%; border-radius: var(--radius-lg); object-fit: cover; height: 380px; box-shadow: var(--shadow-lg); }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box { background: var(--alice); border: 1px solid var(--border); border-left: 4px solid var(--navy-mid); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; }
+  .highlight-box p { font-size: 1.1rem; color: var(--text); line-height: 1.75; }
+
+  /* ===== CHECKLIST ===== */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 1.05rem; color: var(--text); padding: 0.5rem 0; border-bottom: 1px solid var(--border); line-height: 1.6; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li i { color: var(--green); margin-top: 3px; flex-shrink: 0; font-size: 0.95rem; }
+
+  /* ===== ALERT ===== */
+  .alert { padding: 1rem 1.2rem; border-radius: var(--radius); font-size: 1.05rem; font-family: var(--font-ui); display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1rem; }
+  .alert-info { background: var(--alice); border: 1px solid var(--border); color: var(--navy); }
+  .alert i { color: var(--navy-mid); flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== GOVT BADGE ===== */
+  .govt-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(46,125,50,0.08); border: 1px solid rgba(46,125,50,0.25); color: #1b5e20; font-size: 0.9rem; font-family: var(--font-ui); font-weight: 800; padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem; letter-spacing: 0.04em; }
+
+  /* ===== INTERNSHIP HERO ===== */
+  .internship-hero {
+    background: linear-gradient(135deg, #e8f4ff 0%, #f5fbff 60%, #edf7ff 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 2.5rem 2rem; position: relative; overflow: hidden;
+  }
+  .internship-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%231a3c6e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .internship-hero-inner { max-width: 95%; margin: 0 auto; position: relative; z-index: 1; }
+  .internship-hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+  .internship-hero h1 { font-family: var(--font-display); font-size: 2.75rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 0.5rem; line-height: 1.2; }
+  .internship-hero p { font-size: 1.2rem; color: var(--text-light); line-height: 1.8; margin-bottom: 1rem; }
+  .internship-hero img { width: 100%; border-radius: var(--radius-lg); object-fit: cover; height: 300px; box-shadow: var(--shadow-lg); }
+
+  /* ===== INTERNSHIP AREA CARDS ===== */
+  .internship-area-card {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1.6rem; border-top: 3px solid var(--navy-mid); transition: all .25s; cursor: pointer;
+  }
+  .internship-area-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-top-color: var(--gold); }
+  .internship-area-card .ia-icon { width: 50px; height: 50px; background: var(--alice); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--navy-mid); font-size: 1.2rem; border: 1px solid var(--border); margin-bottom: 0.9rem; }
+  .internship-area-card .ia-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 0.4rem; }
+  .internship-area-card .ia-desc { font-size: 1.0rem; color: var(--text-light); line-height: 1.65; }
+
+  /* ===== COMPLIANCE MANAGER PAGE ===== */
+  .compliance-manager-hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, #2a5f9e 100%);
+    color: white; padding: 4rem 2rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .compliance-manager-hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .compliance-manager-hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+  .compliance-manager-hero h1 { font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .compliance-manager-hero p { font-size: 1.3rem; color: rgba(255,255,255,0.8); line-height: 1.8; margin-bottom: 1.5rem; }
+
+  .compliance-staff-section { background: var(--offwhite); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.8rem; }
+  .btn-staff-login { background: var(--navy); color: white; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; padding: 0.65rem 1.4rem; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; border: none; transition: background .2s; }
+  .btn-staff-login:hover { background: var(--navy-mid); }
+
+  /* ===== PIN MODAL ===== */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10, 20, 40, 0.72); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--white); border-radius: var(--radius-lg); padding: 2.4rem 2.2rem 2rem; width: 100%; max-width: 380px; box-shadow: 0 24px 80px rgba(10,20,40,0.38); position: relative; animation: modalIn .28s ease; border-top: 4px solid var(--gold); }
+  @keyframes modalIn { from { opacity:0; transform:translateY(-18px) scale(0.97); } to { opacity:1; transform:none; } }
+  .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.2rem; color: var(--text-light); cursor: pointer; transition: color .18s; }
+  .modal-close:hover { color: var(--navy); }
+  .modal-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--gold-lt); margin: 0 auto 1.1rem; }
+  .modal-title { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--navy-dark); text-align: center; margin-bottom: 0.3rem; }
+  .modal-sub { font-size: 1.0rem; color: var(--text-light); text-align: center; margin-bottom: 1.5rem; font-family: var(--font-ui); }
+  .pin-inputs { display: flex; gap: 0.6rem; justify-content: center; margin-bottom: 1.2rem; }
+  .pin-digit { width: 56px; height: 60px; border: 2px solid var(--border); border-radius: 9px; font-size: 1.6rem; font-family: var(--font-display); font-weight: 700; text-align: center; color: var(--navy-dark); background: var(--offwhite); outline: none; transition: border-color .2s, box-shadow .2s; -webkit-text-security: disc; }
+  .pin-digit:focus { border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(30,74,133,0.12); background: white; }
+  .pin-digit.error { border-color: #e53e3e; background: #fff5f5; animation: shake .35s ease; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-5px)} 40%,80%{transform:translateX(5px)} }
+  .pin-error-msg { font-size: 1rem; font-family: var(--font-ui); color: #e53e3e; text-align: center; margin-bottom: 0.8rem; min-height: 1.2rem; }
+  .btn-pin-submit { width: 100%; background: var(--navy); color: white; font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; padding: 0.88rem; border-radius: 8px; cursor: pointer; transition: background .2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .btn-pin-submit:hover { background: var(--navy-mid); }
+
+  /* ===== MEMBERSHIP PAGE ===== */
+  .membership-category-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; border-left: 4px solid var(--navy-mid); transition: box-shadow .25s; }
+  .membership-category-card:hover { box-shadow: var(--shadow-lg); }
+  .membership-category-card h4 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 0.5rem; }
+  .membership-category-card p { font-size: 1.05rem; color: var(--text-light); line-height: 1.75; }
+
+  /* ===== APPSCRIPT IFRAMES ===== */
+  .appscript-iframe-wrap { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .appscript-iframe { width: 100%; min-height: 680px; border: none; display: block; }
+  .appscript-fullpage-wrap { width: 100%; }
+  .appscript-fullpage-iframe { width: 100%; height: calc(100vh - 42px - 96px); min-height: 600px; border: none; display: block; }
+
+  /* ===== INDUSTRY ASSOCIATES MARQUEE ===== */
+  .clients-section { background: var(--white); padding: 1.8rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; }
+  .clients-label { text-align:center; font-family:var(--font-ui); font-size:0.88rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-light); margin-bottom:1rem; }
+  .marquee-track { display:flex; overflow:hidden; position:relative; width:100%; }
+  .marquee-content {
+    display:flex;
+    align-items:center;
+    gap:0;
+    animation:marquee 55s linear infinite;
+    flex-shrink:0;
+    will-change:transform;
+  }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* Each chip: logo OR stat pill, consistent width, no overlapping */
+  .client-chip {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0.6rem 1.6rem;
+    border-right:1px solid var(--border);
+    flex-shrink:0;
+    min-width:160px;
+    max-width:200px;
+    box-sizing:border-box;
+  }
+  .client-chip img {
+    height:56px;
+    width:auto;
+    max-width:160px;
+    object-fit:contain;
+    filter:grayscale(15%);
+    opacity:0.88;
+    transition:opacity .2s, filter .2s;
+    display:block;
+  }
+  .client-chip img:hover { opacity:1; filter:none; }
+
+  /* Stat pills inside marquee */
+  .marquee-stat-pill {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:0.5rem 1.6rem;
+    border-right:1px solid var(--border);
+    flex-shrink:0;
+    min-width:160px;
+    box-sizing:border-box;
+    background:var(--alice);
+  }
+  .marquee-stat-num { font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--navy); line-height:1; }
+  .marquee-stat-lbl { font-size:0.72rem; font-family:var(--font-ui); font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-light); margin-top:3px; text-align:center; }
+
+  /* ===== FOOTER — reduced width by 20%, compact layout, increased font in columns ===== */
+  .footer { background: var(--navy-dark); color: rgba(255,255,255,0.80); padding: 3rem 0 0; }
+  .footer-grid {
+    max-width: 76%; /* reduced from 95% by 20% */
+    margin: 0 auto; padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    gap: 1.5rem; /* reduced gap */
+    margin-bottom: 2rem;
+  }
+  .footer-brand {}
+  .footer-logo-wrap { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+  .footer-logo-wrap img { height: 48px; width: 48px; border-radius: 8px; object-fit: contain; background: white; padding: 4px; }
+  .footer-brand-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: white; }
+  .footer-desc { font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.60); margin-bottom: 1.2rem; }
+  .footer-social { display: flex; gap: 0.6rem; }
+  .footer-social a {
+    width: 36px; height: 36px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.60); font-size: 0.9rem; transition: all .2s;
+  }
+  /* Social brand hover colours */
+  .footer-social a.social-fb:hover  { background: #1877F2; color: #fff; border-color: #1877F2; }
+  .footer-social a.social-li:hover  { background: #0A66C2; color: #fff; border-color: #0A66C2; }
+  .footer-social a.social-x:hover   { background: #000; color: #fff; border-color: #000; }
+  .footer-social a.social-yt:hover  { background: #FF0000; color: #fff; border-color: #FF0000; }
+  .footer-social a.social-ig:hover  { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: #fff; border-color: #d6249f; }
+
+  .footer-col h5 {
+    font-family: var(--font-ui); font-size: 0.88rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.45);
+    margin-bottom: 0.7rem;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 0.28rem; } /* tighter gap */
+  .footer-links a, .footer-link-item {
+    font-size: 1.0rem; /* increased for visibility */
+    color: rgba(255,255,255,0.62); transition: color .18s; cursor: pointer;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .footer-links a:hover, .footer-link-item:hover { color: var(--gold-lt); }
+  .footer-links a::before, .footer-link-item::before { content: '›'; opacity: 0.5; }
+  .footer-contact-item { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.7rem; font-size: 0.95rem; color: rgba(255,255,255,0.62); }
+  .footer-contact-item i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.10);
+    max-width: 76%;
+    margin: 0 auto; padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.88rem; color: rgba(255,255,255,0.38); font-family: var(--font-ui);
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* Blink animation */
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .blink-dot { animation:blink 1.1s step-start infinite; color:#ffffff; font-size:0.7rem; font-weight:800; font-family:var(--font-ui); letter-spacing:0.01em; margin-left:3px; vertical-align:middle; }
+
+  /* ===== FOSTAC TRAINING STRIP ===== */
+  .fostac-strip {
+    background: linear-gradient(90deg, #dff0ff 0%, #f0f8ff 50%, #dff0ff 100%);
+    border-bottom: 2px solid var(--border); border-top: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    min-height: 54px; width: 100%;
+    position: sticky; top: 96px; z-index: 890;
+  }
+  .fostac-label {
+    font-family: var(--font-ui); font-size: 1.05rem; font-weight: 800;
+    color: var(--navy-dark); white-space: nowrap;
+    display: flex; align-items: center; gap: 0.55rem;
+    letter-spacing: 0.01em; flex-shrink: 0;
+  }
+  .fostac-label .fostac-word {
+    color: var(--gold); font-size: 1.1rem; font-weight: 900;
+    background: rgba(196,154,0,0.12); border: 1.5px solid rgba(196,154,0,0.40);
+    padding: 2px 10px; border-radius: 5px; letter-spacing: 0.03em;
+  }
+  .fostac-divider { width: 2px; height: 28px; background: var(--border); flex-shrink: 0; }
+  .fostac-text { font-family: var(--font-ui); font-size: 1.0rem; color: var(--text); font-weight: 600; flex: 1; }
+  .fostac-view-btn {
+    background: var(--navy); color: white; font-family: var(--font-ui); font-weight: 700;
+    font-size: 0.95rem; padding: 8px 22px; border-radius: 6px; cursor: pointer;
+    display: flex; align-items: center; gap: 0.4rem; transition: background .2s;
+    white-space: nowrap; flex-shrink: 0; letter-spacing: 0.02em; border: none;
+  }
+  .fostac-view-btn:hover { background: var(--navy-mid); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .featured-services-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; max-width: 90%; }
+    .footer-bottom { max-width: 90%; }
+    .about-split { grid-template-columns: 1fr; }
+    .about-img-wrap { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .service-detail-grid { grid-template-columns: 1fr; }
+    .internship-hero-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    /* --- Base font reduced for mobile readability --- */
+    :root { --base-font: 15px; }
+
+    /* --- Utility bar: 2x2 grid of buttons, no left links --- */
+    .utility-left { display: none; }
+    .utility-bar {
+      padding: 7px 8px; min-height: unset;
+      flex-direction: column; align-items: stretch; gap: 0;
+    }
+    .utility-right {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px; padding: 0; width: 100%;
+    }
+    .util-btn {
+      justify-content: center; text-align: center;
+      font-size: 0.88rem; padding: 9px 4px; width: 100%;
+    }
+
+    /* --- Navbar: compact on mobile --- */
+    .navbar-inner { min-height: 68px; padding: 0 0.75rem; }
+    .nav-logo img { height: 52px; }
+    .nav-logo-text .brand-full { font-size: 1.05rem; }
+    .nav-logo-text .brand-hindi { font-size: 0.78rem; }
+    .nav-logo-text .brand-name { font-size: 0.82rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    /* --- FoSTaC strip: stacked, compact --- */
+    .fostac-strip {
+      top: 68px; /* matches reduced navbar height */
+      flex-direction: column; align-items: flex-start;
+      gap: 4px; min-height: unset; padding: 7px 12px;
+    }
+    .fostac-label { font-size: 0.82rem; gap: 0.35rem; }
+    .fostac-divider { display: none; }
+    .fostac-text { font-size: 0.76rem; line-height: 1.4; }
+    .fostac-view-btn { font-size: 0.76rem; padding: 5px 12px; align-self: flex-start; margin-top: 2px; }
+
+    /* --- Hero slideshow --- */
+    .hero-slideshow { height: auto; min-height: unset; background: transparent; }
+    .slide { position: absolute; top: 0; left: 0; right: 0; }
+    .slide.active { position: relative; }
+    .slide img { width: 100%; height: auto; display: block; }
+
+    /* --- Marquee: shorter chips, less padding --- */
+    .clients-section { padding: 1rem 0; }
+    .clients-label { font-size: 0.72rem; margin-bottom: 0.6rem; letter-spacing: 0.08em; }
+    .client-chip {
+      padding: 0.35rem 0.9rem;
+      min-width: 110px; max-width: 140px;
+    }
+    .client-chip img {
+      height: 36px;
+      max-width: 110px;
+    }
+    .marquee-stat-pill {
+      padding: 0.3rem 0.9rem;
+      min-width: 110px;
+    }
+    .marquee-stat-num { font-size: 1.15rem; }
+    .marquee-stat-lbl { font-size: 0.58rem; margin-top: 2px; }
+
+    /* --- Section typography --- */
+    .section-title { font-size: 1.7rem; }
+    .section-subtitle { font-size: 1.05rem; }
+    .page-banner h1 { font-size: 1.8rem; }
+
+    /* --- Grids: single column on mobile --- */
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .featured-services-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+    .featured-card { height: 200px; }
+    .featured-card-title { font-size: 1.1rem; }
+    .featured-card-sub { font-size: 0.82rem; }
+
+    /* --- About section mobile: image hidden on mobile in about page, show on home --- */
+    .about-split { grid-template-columns: 1fr; gap: 1.5rem; }
+
+    /* --- Contact form --- */
+    .form-row { grid-template-columns: 1fr; }
+
+    /* --- Footer: single column, full width --- */
+    .footer { padding: 2rem 0 4rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 1.2rem; max-width: 100%; padding: 0 1rem; }
+    .footer-bottom { max-width: 100%; padding: 0.8rem 1rem; font-size: 0.78rem; }
+    .footer-desc { font-size: 0.82rem; }
+    .footer-links a, .footer-link-item { font-size: 0.88rem; }
+
+    /* --- iFrames --- */
+    .appscript-iframe { height: calc(100svh - 68px); min-height: unset; }
+    .appscript-iframe-wrap { border-radius: 0; border-left: none; border-right: none; box-shadow: none; margin: 0 -1rem; }
+    .appscript-fullpage-iframe { height: calc(100svh - 68px); min-height: unset; }
+
+    /* --- Internship page --- */
+    .internship-hero { padding: 1.2rem 1rem; }
+    .internship-hero h1 { font-size: 1.6rem; }
+    .internship-hero p { font-size: 0.95rem; }
+    .internship-hero img { height: 200px; }
+    .internship-area-card .ia-title { font-size: 1.05rem; }
+    .internship-area-card .ia-desc { font-size: 0.85rem; }
+
+    /* --- Service / MV cards --- */
+    .mv-card-title { font-size: 1.3rem; }
+    .mv-card-text { font-size: 0.92rem; }
+    .scc-title { font-size: 1.1rem; }
+    .scc-desc { font-size: 0.88rem; }
+    .checklist li { font-size: 0.9rem; }
+    .highlight-box p { font-size: 0.95rem; }
+
+    /* --- Buttons --- */
+    .btn-primary { font-size: 0.92rem; padding: 0.72rem 1.3rem; }
+    .btn-outline-navy { font-size: 0.92rem; padding: 0.7rem 1.1rem; }
+    .btn-submit { font-size: 0.92rem; padding: 0.75rem 1.4rem; }
+    .whatsapp-btn { font-size: 0.92rem; padding: 0.72rem 1.2rem; }
+
+    /* --- Tabs: scrollable row --- */
+    .tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    .tab-btn { font-size: 0.82rem; padding: 0.65rem 0.9rem; white-space: nowrap; }
+
+    /* --- Compliance manager --- */
+    .compliance-manager-hero h1 { font-size: 2rem; }
+    .compliance-manager-hero p { font-size: 0.95rem; }
+  }
+
+  @media (max-width: 480px) {
+    .slideshow-arrow { width: 32px; height: 32px; font-size: 0.72rem; }
+    .arrow-prev { left: 6px; }
+    .arrow-next { right: 6px; }
+    .slideshow-nav { bottom: 8px; }
+    .slide-dot { width: 7px; height: 7px; }
+    .featured-services-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .featured-card { height: 170px; }
+    .featured-card-title { font-size: 0.95rem; }
+    .featured-card-content { padding: 0.9rem 0.8rem; }
+    .featured-card-icon { font-size: 1.2rem; margin-bottom: 0.3rem; }
+  }
+
+  @media (max-width: 400px) {
+    .util-btn { font-size: 0.8rem; padding: 8px 2px; }
+    .navbar-inner { padding: 0 0.5rem; }
+    .nav-logo img { height: 46px; }
+    .nav-logo-text .brand-full { font-size: 0.92rem; }
+    .featured-services-grid { grid-template-columns: 1fr; }
+    .featured-card { height: 180px; }
+  }
+
+  /* Nav mobile open state */
+  .nav-links.open {
+    display: flex; flex-direction: column; position: absolute; top: 68px;
+    left: 0; right: 0; background: white; padding: 1rem;
+    border-top: 1px solid var(--border); box-shadow: var(--shadow-lg);
+    z-index: 899; max-height: 80vh; overflow-y: auto;
+  }
+  .nav-links.open .dropdown {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; border: none; background: var(--offwhite);
+    margin-left: 1rem; margin-top: 0.3rem;
+  }
 </style>
+<base target="_blank">
 <base target="_blank">
 </head>
 <body>
 
-<!-- Navigation -->
-<nav class="nav" id="navbar">
-  <div class="nav-brand">
-    <a href="#" class="zovac-mini">
-      ZOVAC<span class="dot"></span>
-    </a>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919911991887" target="_blank" rel="noopener" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== PIN MODAL ===== -->
+<div class="modal-overlay" id="pinModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-icon"><i class="fas fa-shield-alt"></i></div>
+    <div class="modal-title">Staff Access</div>
+    <div class="modal-sub">Enter your 4-digit PIN to access the Compliance Manager</div>
+    <div class="pin-inputs">
+      <input class="pin-digit" id="pin1" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+      <input class="pin-digit" id="pin2" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+      <input class="pin-digit" id="pin3" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+      <input class="pin-digit" id="pin4" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+    </div>
+    <div class="pin-error-msg" id="pinError"></div>
+    <button class="btn-pin-submit" onclick="verifyPin()"><i class="fas fa-unlock-alt"></i> Login</button>
   </div>
-  <div class="nav-links">
-    <a href="#problem">The Problem</a>
-    <a href="#solution">Solution</a>
-    <a href="#ecosystem">Ecosystem</a>
-    <a href="#modules">Modules</a>
-    <a href="#ai">AI</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#contact" class="nav-cta">Book a Demo</a>
+</div>
+
+<!-- ===== UTILITY BAR (UNCHANGED) ===== -->
+<div class="utility-bar">
+  <div class="utility-left">
+    <a href="tel:+919911991887"><i class="fas fa-phone-alt"></i> +91-9911991887</a>
+    <a href="https://wa.me/919911991887" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp Us</a>
+    <a href="/cdn-cgi/l/email-protection#f0999e969fb096829393de9f8297de999e"><i class="fas fa-envelope"></i> <span class="__cf_email__" data-cfemail="85ecebe3eac5e3f7e6e6abeaf7e2abeceb">[email&#160;protected]</span></a>
+  </div>
+  <div class="utility-right">
+    <button class="util-btn util-btn-internship" onclick="showPage('internship')" style="position:relative;"><i class="fas fa-user-graduate"></i> Internship <span class="blink-dot">● Apply Here</span></button>
+    <button class="util-btn util-btn-jobs" onclick="showPage('jobs')"><i class="fas fa-briefcase"></i> Job Portal</button>
+    <button class="util-btn util-btn-lms" onclick="showPage('lms')"><i class="fas fa-video"></i> E-learning</button>
+    <button class="util-btn util-btn-podcast" onclick="showPage('podcast')"><i class="fas fa-microphone-alt"></i> Podcast</button>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-logo" onclick="showPage('home')" target="_self">
+      <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/frcc.jpg" alt="FRCC Logo" onerror="this.style.display='none'">
+      <div class="nav-logo-text">
+        <span class="brand-full">Food Regulation &amp; Compliance Centre</span>
+        <span class="brand-hindi" style="color:var(--navy-dark);font-weight:800;word-spacing:0.15em;">खाद्‍य विनियमन एवं अनुपालन केंद्र</span>
+        <span class="brand-name">FRCC</span>
+      </div>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-item">
+        <span class="nav-link active" id="nav-home" onclick="showPage('home')" title="Home">
+          <i class="fas fa-home" style="font-size:1.15rem;"></i>
+        </span>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link" onclick="showPage('about')">About <i class="fas fa-chevron-down chevron"></i></span>
+        <div class="dropdown">
+          <div class="dropdown-item" onclick="showPage('about')"><i class="fas fa-info-circle"></i> About FRCC</div>
+          <div class="dropdown-item" onclick="showPage('about'); scrollToId('mission-vision')"><i class="fas fa-rocket"></i> Mission</div>
+          <div class="dropdown-item" onclick="showPage('about'); scrollToId('mission-vision')"><i class="fas fa-eye"></i> Vision</div>
+        </div>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link" onclick="showPage('services')">Services <i class="fas fa-chevron-down chevron"></i></span>
+        <div class="dropdown">
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('fssai')"><i class="fas fa-id-card"></i> FSSAI Licensing</div>
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('food')"><i class="fas fa-shield-alt"></i> Food Safety Compliance</div>
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('training')"><i class="fas fa-graduation-cap"></i> Training / Industrial Training</div>
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('audits')"><i class="fas fa-clipboard-check"></i> Food Safety Audits</div>
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('collaboration')"><i class="fas fa-handshake"></i> Institutional Collaboration</div>
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('eatright')"><i class="fas fa-leaf"></i> Eat Right India Implementation</div>
+          <div class="dropdown-item" onclick="showPage('services'); activateTab('exportimport')"><i class="fas fa-ship"></i> Export Import Compliance</div>
+        </div>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link" onclick="showPage('fssai')">
+          <i class="fas fa-id-card"></i> FSSAI Licensing
+        </span>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link" onclick="showPage('compliance')">
+          <i class="fas fa-chart-line"></i> Compliance Manager
+        </span>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link" onclick="showPage('membership')">
+          <i class="fas fa-handshake"></i> Membership
+        </span>
+      </li>
+      <li class="nav-item"><span class="nav-link" onclick="showPage('contact')">Contact</span></li>
+    </ul>
+
+    <button class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="hero-bg-shapes">
-    <div class="hero-shape s1"></div>
-    <div class="hero-shape s2"></div>
-    <div class="hero-shape s3"></div>
+<!-- ===== FOSTAC TRAINING STRIP ===== -->
+<div class="fostac-strip">
+  <div class="fostac-label">
+    <i class="fas fa-certificate" style="color:var(--gold);animation:blink 1.1s step-start infinite;"></i>
+    Latest&nbsp;<span class="fostac-word">FoSTaC</span>&nbsp;Training Programs
   </div>
-  <div class="hero-content">
-    <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/lumora.jpg" alt="Lumora" class="hero-logo">
-    <h1>
-      <span class="line">The Academic</span>
-      <span class="line">Intelligence Platform</span>
-    </h1>
-    <p class="hero-tagline">
-      Lumora is not a traditional ERP. It is an integrated ecosystem that transforms how schools <strong>operate, teach, and grow</strong>.
-    </p>
-    <div class="hero-cta-row">
-      <a href="#contact" class="btn-main">Schedule a Demo</a>
-      <a href="#solution" class="btn-ghost">Explore the Platform</a>
+  <div class="fostac-divider"></div>
+  <div class="fostac-text">FSSAI-certified food safety training — on-site &amp; online, scheduled monthly</div>
+  <button class="fostac-view-btn" onclick="showPage('training')">
+    <i class="fas fa-calendar-alt"></i> View Training Calendar
+  </button>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME -->
+<!-- ============================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero Slideshow -->
+  <div class="hero-slideshow" id="heroSlideshow">
+    <div class="slide active">
+      <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/Banner.jpg" alt="FSSAI FoSTaC Training Partner">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/Complete%20Food%20Safety%20Compliance%20Banner.jpg" alt="Complete Food Safety Compliance Consultation">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/itbanner.jpg" alt="Food Safety Industrial Training">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/internbanner.jpg" alt="Internship Program">
+      <div class="slide-overlay"></div>
+    </div>
+    <button class="slideshow-arrow arrow-prev" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+    <button class="slideshow-arrow arrow-next" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    <div class="slideshow-nav" id="slideshowNav"></div>
+  </div>
+
+  <!-- Industry Associates Marquee (stats + logos, NO blue stats strip) -->
+  <div class="clients-section">
+    <div class="clients-label">Industry Associates &amp; Key Highlights</div>
+    <div class="marquee-track">
+      <div class="marquee-content" id="marqueeContent">
+        <!-- STAT: 500+ Industry Associates -->
+        <div class="marquee-stat-pill">
+          <div class="marquee-stat-num">500+</div>
+          <div class="marquee-stat-lbl">Industry Associates</div>
+        </div>
+        <!-- Logo 1 -->
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo13.jpg" alt="Associate 1"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo1.jpg" alt="Associate 1"></div>
+        <!-- STAT: 7 Core Domains -->
+        <div class="marquee-stat-pill">
+          <div class="marquee-stat-num">7</div>
+          <div class="marquee-stat-lbl">Core Domains</div>
+        </div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo2.jpg" alt="Associate 2"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo4.jpg" alt="Associate 4"></div>
+        <!-- STAT: 10+ Regulatory Solutions -->
+        <div class="marquee-stat-pill">
+          <div class="marquee-stat-num">10+</div>
+          <div class="marquee-stat-lbl">Regulatory Solutions</div>
+        </div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo5.jpg" alt="Associate 5"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo6.jpg" alt="Associate 6"></div>
+        <!-- STAT: Established 2015 -->
+        <div class="marquee-stat-pill">
+          <div class="marquee-stat-num">2015</div>
+          <div class="marquee-stat-lbl">Established</div>
+        </div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo7.jpg" alt="Associate 7"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo8.jpg" alt="Associate 8"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo9.jpg" alt="Associate 9"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo10.jpg" alt="Associate 10"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo11.jpg" alt="Associate 11"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo14.jpg" alt="Associate 14"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo15.jpg" alt="Associate 15"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo16.jpg" alt="Associate 16"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo17.jpg" alt="Associate 17"></div>
+        <div class="client-chip"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo18.jpg" alt="Associate 18"></div>
+        <!-- Duplicate set for seamless infinite loop -->
+        <div class="marquee-stat-pill" aria-hidden="true"><div class="marquee-stat-num">500+</div><div class="marquee-stat-lbl">Industry Associates</div></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Eat_Right_India_logo.svg/320px-Eat_Right_India_logo.svg.png" alt="Eat Right India"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo1.jpg" alt="Associate 1"></div>
+        <div class="marquee-stat-pill" aria-hidden="true"><div class="marquee-stat-num">7</div><div class="marquee-stat-lbl">Core Domains</div></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo2.jpg" alt="Associate 2"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo4.jpg" alt="Associate 4"></div>
+        <div class="marquee-stat-pill" aria-hidden="true"><div class="marquee-stat-num">10+</div><div class="marquee-stat-lbl">Regulatory Solutions</div></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo5.jpg" alt="Associate 5"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo6.jpg" alt="Associate 6"></div>
+        <div class="marquee-stat-pill" aria-hidden="true"><div class="marquee-stat-num">2015</div><div class="marquee-stat-lbl">Established</div></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo7.jpg" alt="Associate 7"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo8.jpg" alt="Associate 8"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo9.jpg" alt="Associate 9"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo10.jpg" alt="Associate 10"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo11.jpg" alt="Associate 11"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo14.jpg" alt="Associate 14"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo15.jpg" alt="Associate 15"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo16.jpg" alt="Associate 16"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo17.jpg" alt="Associate 17"></div>
+        <div class="client-chip" aria-hidden="true"><img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/logo18.jpg" alt="Associate 18"></div>
+      </div>
     </div>
   </div>
+
+  <!-- About Preview -->
+  <section class="section" style="padding:3rem 0 1.5rem;">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-img-wrap">
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/aboutus.jpg" alt="FRCC Team" class="about-img-main">
+          <div class="about-badge-box">
+            <div class="about-badge-num">10+</div>
+            <div class="about-badge-lbl">Years of Excellence</div>
+          </div>
+        </div>
+        <div>
+          <div class="govt-badge"><i class="fas fa-award"></i> FSSAI FoSTaC Approved Training Partner</div>
+          <div class="section-label"><i class="fas fa-info-circle"></i> About Us</div>
+          <h2 class="section-title">Food Compliance <span>Consulting Services</span></h2>
+          <div class="title-line"></div>
+          <p style="font-size:1.2rem;color:var(--text-light);line-height:1.85;margin-bottom:1rem;">
+            FRCC is an independent, research and advocacy-based national scientific organization — providing food regulatory compliance, FSSAI licensing, environmental clearances, food testing, training, and import/export support to food businesses across India.
+          </p>
+          <div class="value-pills">
+            <span class="value-pill"><i class="fas fa-check-circle"></i> FSSAI Licensing</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Food Safety Audits</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> FoSTaC Training</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Industrial Training</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Export / Import</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Food Testing</span>
+          </div>
+          <br>
+          <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:0.5rem;">
+            <button class="btn-primary" onclick="showPage('about')" style="display:inline-flex;">Read More <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-<!-- Editorial: The Problem -->
-<section class="editorial" id="problem">
-  <div class="section section-narrow">
-    <span class="section-label reveal">The Problem</span>
-    <h2 class="section-title reveal">
-      Schools Have Changed.<br>School Software Hasn't.
-    </h2>
-    <div class="divider reveal"></div>
-    <p class="editorial-lead reveal">
-      Most school software today was built to store records. Attendance. Marks. Fees. Report cards. Notices. These systems answer one question: "What happened?"
-    </p>
-    <div class="editorial-body reveal">
-      <p>But modern schools need answers to more important questions. Which students are falling behind? Which teachers need support? Is the syllabus progressing on time? What are the academic risks this month? Which classes are underperforming?</p>
-      <p>Schools today need more than record keeping. They need intelligence. They need systems that don't just store data, but understand it, learn from it, and guide decisions before problems grow.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Philosophy -->
-<section class="philosophy" id="solution">
-  <div class="section">
-    <span class="section-label reveal">Our Philosophy</span>
-    <h2 class="section-title reveal">From Record Keeping to Intelligence</h2>
-    <p class="section-body reveal" style="margin-bottom: 3rem;">We didn't build another database. We built a platform that thinks.</p>
-    <div class="phil-grid reveal">
-      <div class="phil-col">
-        <h3><span>Traditional ERP</span>Store Data</h3>
-        <ul class="phil-list">
-          <li>
-            <svg class="phil-icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            Manage operations manually
-          </li>
-          <li>
-            <svg class="phil-icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            Track performance retrospectively
-          </li>
-          <li>
-            <svg class="phil-icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            Generate reports through manual compilation
-          </li>
-          <li>
-            <svg class="phil-icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-            Reactive decision-making
-          </li>
-        </ul>
+  <!-- Featured Services -->
+  <section style="padding:2rem 0 1rem;">
+    <div class="container">
+      <div class="section-head center" style="margin-bottom:1.5rem;">
+        <div class="section-label"><i class="fas fa-star"></i> Key Offerings</div>
+        <h2 class="section-title">What We <span>Offer</span></h2>
+        <div class="title-line center"></div>
       </div>
-      <div class="phil-col">
-        <h3><span>Lumora</span>Generate Insights</h3>
-        <ul class="phil-list">
-          <li>
-            <svg class="phil-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-            Improve outcomes proactively
-          </li>
-          <li>
-            <svg class="phil-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-            Understand performance in real time
-          </li>
-          <li>
-            <svg class="phil-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-            Surface intelligence automatically
-          </li>
-          <li>
-            <svg class="phil-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-            Act before problems escalate
-          </li>
-        </ul>
+      <div class="featured-services-grid">
+        <div class="featured-card" onclick="showPage('services'); activateTab('food')">
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/Complete%20Food%20Safety%20Compliance%20Banner.jpg" alt="Food Safety Compliance">
+          <div class="featured-card-overlay"></div>
+          <div class="featured-card-content">
+            <div class="featured-card-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="featured-card-title">Food Safety Compliance</div>
+            <div class="featured-card-sub">End-to-End Regulatory Support</div>
+          </div>
+        </div>
+        <div class="featured-card" onclick="showPage('services'); activateTab('training')">
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/Banner.jpg" alt="FoSTaC Training">
+          <div class="featured-card-overlay"></div>
+          <div class="featured-card-content">
+            <div class="featured-card-icon"><i class="fas fa-certificate"></i></div>
+            <div class="featured-card-title">FoSTaC Training</div>
+            <div class="featured-card-sub">Official FSSAI Training Partner</div>
+          </div>
+        </div>
+        <div class="featured-card" onclick="showPage('services'); activateTab('training')">
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/itbanner.jpg" alt="Industrial Training">
+          <div class="featured-card-overlay"></div>
+          <div class="featured-card-content">
+            <div class="featured-card-icon"><i class="fas fa-industry"></i></div>
+            <div class="featured-card-title">Food Safety Industrial Training</div>
+            <div class="featured-card-sub">GMP, GHP, HACCP, Internal Auditor</div>
+          </div>
+        </div>
+        <div class="featured-card" onclick="showPage('internship')">
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/internbanner.jpg" alt="Internship">
+          <div class="featured-card-overlay"></div>
+          <div class="featured-card-content">
+            <div class="featured-card-icon"><i class="fas fa-user-graduate"></i></div>
+            <div class="featured-card-title">Internship Program</div>
+            <div class="featured-card-sub">Food Technology &amp; Allied Sciences</div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="section section-alice" style="padding-top:2rem;">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-cogs"></i> Our Services</div>
+        <h2 class="section-title">Comprehensive Compliance <span>Solutions</span></h2>
+        <div class="title-line center"></div>
+        <p class="section-subtitle">End-to-end regulatory support across food safety, audits, training, and international trade compliance.</p>
+      </div>
+      <div class="grid-4">
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('fssai')">
+          <div class="scc-icon"><i class="fas fa-id-card"></i></div>
+          <div class="scc-title">FSSAI Licensing</div>
+          <p class="scc-desc">State &amp; Central FSSAI License, Registration, renewal, modification, and compliance support.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('food')">
+          <div class="scc-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="scc-title">Food Safety Compliance</div>
+          <p class="scc-desc">FSSAI licensing, product approvals, labeling compliance, and FSMS development &amp; implementation.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('training')">
+          <div class="scc-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="scc-title">Training / Industrial Training</div>
+          <p class="scc-desc">FoSTaC, HACCP, GMP, GHP, internal auditor and food safety management system courses.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('audits')">
+          <div class="scc-icon"><i class="fas fa-clipboard-check"></i></div>
+          <div class="scc-title">Food Safety Audits</div>
+          <p class="scc-desc">Third-party food safety audits, compliance audits, HACCP/FSMS audit, and root cause analysis.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('collaboration')">
+          <div class="scc-icon"><i class="fas fa-handshake"></i></div>
+          <div class="scc-title">Institutional Collaboration</div>
+          <p class="scc-desc">MoU-based partnerships with research institutions, universities, and industry bodies.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('eatright')">
+          <div class="scc-icon"><i class="fas fa-leaf"></i></div>
+          <div class="scc-title">Eat Right India Implementation</div>
+          <p class="scc-desc">Eat Right Campus, Eat Right School, and other FSSAI Eat Right India initiative programs.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('services'); activateTab('exportimport')">
+          <div class="scc-icon"><i class="fas fa-ship"></i></div>
+          <div class="scc-title">Export Import Compliance</div>
+          <p class="scc-desc">FSSAI import/export license, IEC, APEDA compliance, EU/USA/Gulf export compliance.</p>
+        </div>
+        <div class="service-card-compact" onclick="showPage('internship')">
+          <div class="scc-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="scc-title">Internship Program</div>
+          <p class="scc-desc">Practical food safety internships for graduates in food technology and allied sciences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Vision -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-bullseye"></i> Our Purpose</div>
+        <h2 class="section-title">Mission &amp; <span>Vision</span></h2>
+        <div class="title-line center"></div>
+      </div>
+      <div class="grid-2" style="max-width:960px;margin:0 auto;">
+        <div class="mv-card">
+          <div class="mv-card-icon"><i class="fas fa-rocket"></i></div>
+          <div class="mv-card-title">Our Mission</div>
+          <p class="mv-card-text">FRCC works towards paving the way for a safer, healthier society through facilitating the compliance for quality products in the market.</p>
+        </div>
+        <div class="mv-card">
+          <div class="mv-card-icon"><i class="fas fa-eye"></i></div>
+          <div class="mv-card-title">Our Vision</div>
+          <p class="mv-card-text">FRCC is the leading organization for assuring the safety and quality of the food we eat, the water we drink, and the environment we live in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-home -->
+
+
+<!-- ============================================================ -->
+<!-- PAGE: ABOUT -->
+<!-- ============================================================ -->
+<div id="page-about" class="page">
+  <section class="section" id="about-main" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;gap:3rem;">
+        <div>
+          <div class="section-label"><i class="fas fa-building"></i> Who We Are</div>
+          <h2 class="section-title">Food Regulation &amp; <span>Compliance Centre</span></h2>
+          <div class="title-line"></div>
+          <div class="highlight-box">
+            <p>Food Regulation and Compliance Centre (FRCC) is an independent, research and advocacy based multi-disciplinary national level scientific organization providing strength to national food regulatory frameworks and enhancing its compliance through independent scientific advice.</p>
+          </div>
+          <p style="font-size:1.15rem;color:var(--text-light);line-height:1.85;margin-bottom:1rem;">Established in 2015, FRCC also educates consumers regarding food safety compliance and effective implementation of Food Safety Management System. Our scientists and regulatory experts will help you navigate requirements every step of the way — from product development to market launch.</p>
+          <div class="govt-badge"><i class="fas fa-award"></i> FSSAI FoSTaC Approved Training Partner</div>
+        </div>
+        <div>
+          <!-- Image: contain so full image is always visible -->
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/aboutus.jpg" alt="FRCC Team"
+            style="width:100%;border-radius:var(--radius-lg);object-fit:contain;max-height:300px;height:auto;box-shadow:var(--shadow-lg);display:block;background:var(--alice);padding:0.5rem;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alice" id="what-we-do">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-tasks"></i> What We Do</div>
+        <h2 class="section-title">Our Core <span>Compliance Areas</span></h2>
+        <div class="title-line center"></div>
+        <p class="section-subtitle">An overview of the key areas where FRCC delivers expert regulatory guidance and compliance support.</p>
+      </div>
+      <div class="grid-3">
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-shield-alt"></i></div><div class="mv-card-title">Food Safety Compliance</div><p class="mv-card-text">FSSAI licensing, product approvals, labeling, FSMS development and implementation.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-graduation-cap"></i></div><div class="mv-card-title">Training &amp; Industrial Training</div><p class="mv-card-text">FoSTaC, HACCP, GMP, GHP, and specialized food safety management system courses.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-clipboard-check"></i></div><div class="mv-card-title">Food Safety Audits</div><p class="mv-card-text">Internal and third-party food safety audits, HACCP audits, vendor assessments.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-handshake"></i></div><div class="mv-card-title">Institutional Collaboration</div><p class="mv-card-text">MoU-based partnerships for R&amp;D, training, and subject matter expertise.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-leaf"></i></div><div class="mv-card-title">Eat Right India</div><p class="mv-card-text">Implementing FSSAI's Eat Right India initiative across campuses, schools, and communities.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-ship"></i></div><div class="mv-card-title">Export / Import Compliance</div><p class="mv-card-text">FSSAI import/export licensing, IEC registration, APEDA and international trade compliance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mission-vision">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-bullseye"></i> Our Purpose</div>
+        <h2 class="section-title">Mission &amp; <span>Vision</span></h2>
+        <div class="title-line center"></div>
+      </div>
+      <div class="grid-2" style="max-width:960px;margin:0 auto;gap:2.5rem;">
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-rocket"></i></div><div class="mv-card-title">Our Mission</div><p class="mv-card-text">FRCC works towards the mission of paving the way for a safer, healthier society through facilitating the compliance for quality products in the market. We are committed to making compliance accessible, understandable, and achievable for all food businesses in India.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-eye"></i></div><div class="mv-card-title">Our Vision</div><p class="mv-card-text">FRCC aspires to be the leading organization for assuring the safety and quality of the food we eat, the water we drink, and the environment we live in — a trusted partner for every food business in India navigating the complex regulatory landscape.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: SERVICES -->
+<!-- ============================================================ -->
+<div id="page-services" class="page">
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-cogs"></i> Comprehensive Solutions</div>
+        <h2 class="section-title">Regulatory Compliance <span>Services</span></h2>
+        <div class="title-line center"></div>
+      </div>
+      <div class="tabs" id="serviceTabs">
+        <button class="tab-btn active" onclick="activateTab('fssai')" data-tab="fssai"><i class="fas fa-id-card"></i> FSSAI Licensing</button>
+        <button class="tab-btn" onclick="activateTab('food')" data-tab="food"><i class="fas fa-shield-alt"></i> Food Safety Compliance</button>
+        <button class="tab-btn" onclick="activateTab('training')" data-tab="training"><i class="fas fa-graduation-cap"></i> Training / Industrial Training</button>
+        <button class="tab-btn" onclick="activateTab('audits')" data-tab="audits"><i class="fas fa-clipboard-check"></i> Food Safety Audits</button>
+        <button class="tab-btn" onclick="activateTab('collaboration')" data-tab="collaboration"><i class="fas fa-handshake"></i> Institutional Collaboration</button>
+        <button class="tab-btn" onclick="activateTab('eatright')" data-tab="eatright"><i class="fas fa-leaf"></i> Eat Right India</button>
+        <button class="tab-btn" onclick="activateTab('exportimport')" data-tab="exportimport"><i class="fas fa-ship"></i> Export Import</button>
+      </div>
+
+      <!-- FSSAI Licensing -->
+      <div id="tab-fssai" class="tab-panel active">
+        <div>
+          <div class="section-label"><i class="fas fa-id-card"></i> FSSAI Licensing</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.3rem;font-weight:700;"><span style="color:var(--navy-mid);">FSSAI</span> License &amp; Registration Services</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">FSSAI License is a mandatory requirement for all food businesses operating in India. FRCC provides end-to-end FSSAI licensing support — from new applications to renewals, modifications, and annual compliance.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> FSSAI License — State &amp; Central License (Importer, Manufacturer, Marketer, Distributor, Storage, Transporter, Re-Packer, Relabeller and Exporter, etc.)</li>
+            <li><i class="fas fa-check-circle"></i> FSSAI Registration Certificate</li>
+            <li><i class="fas fa-check-circle"></i> Registration for — The Shop and Establishment Act, Legal Metrology Act, Start-Up India, Make in India and MSME</li>
+            <li><i class="fas fa-check-circle"></i> Modification / Renewal in License</li>
+            <li><i class="fas fa-check-circle"></i> Annual Return</li>
+            <li><i class="fas fa-check-circle"></i> Shelf Life Study</li>
+            <li><i class="fas fa-check-circle"></i> Product Approval</li>
+          </ul>
+          <div style="margin-top:1.5rem;display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;">
+            <button class="btn-primary" onclick="showPage('contact'); prefillSubject('FSSAI License Enquiry')">
+              <i class="fas fa-envelope"></i> Contact Us for your FSSAI License
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food Safety Compliance -->
+      <div id="tab-food" class="tab-panel">
+        <div>
+          <div class="section-label"><i class="fas fa-shield-alt"></i> Food Safety Compliance</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.6rem;font-weight:700;">Food Safety &amp; FSSAI Compliance</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">Our Experts help to maintain all food safety compliance requirements from licensing to product approvals, labeling guidance, and formulation development.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> Food Safety Management System (FSMS) Development &amp; Implementation</li>
+            <li><i class="fas fa-check-circle"></i> FSSAI License — State &amp; Central (all categories)</li>
+            <li><i class="fas fa-check-circle"></i> FSSAI Registration Certificate</li>
+            <li><i class="fas fa-check-circle"></i> Modification/Renewal of License &amp; Annual Return</li>
+            <li><i class="fas fa-check-circle"></i> Shelf Life Study &amp; Product Approval</li>
+            <li><i class="fas fa-check-circle"></i> Advising on Food Labeling and Advertising</li>
+            <li><i class="fas fa-check-circle"></i> Formulation Designing &amp; Development</li>
+            <li><i class="fas fa-check-circle"></i> Process Development and Optimization</li>
+            <li><i class="fas fa-check-circle"></i> Organic Certification</li>
+            <li><i class="fas fa-check-circle"></i> Food Product Testing / Compliance Report</li>
+            <li><i class="fas fa-check-circle"></i> New Food Manufacturing Unit &amp; Restaurant Setup</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Training -->
+      <div id="tab-training" class="tab-panel">
+        <div>
+          <div class="section-label"><i class="fas fa-graduation-cap"></i> Training Programs</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.6rem;font-weight:700;">Food Safety Training &amp; Industrial Training</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.5rem;">FRCC is an active FoSTaC Training Partner with FSSAI. We offer all FoSTaC courses on-site as per industry requirement, along with industrial training programs for professionals.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> FSSAI FoSTaC Training (All levels)</li>
+            <li><i class="fas fa-check-circle"></i> Food Safety and Management System (FSMS)</li>
+            <li><i class="fas fa-check-circle"></i> Organic Certification Training</li>
+            <li><i class="fas fa-check-circle"></i> Food Startup Training for Entrepreneurs</li>
+            <li><i class="fas fa-check-circle"></i> Good Manufacturing Practices (GMP Training)</li>
+            <li><i class="fas fa-check-circle"></i> Good Hygiene Practices (GHP Training)</li>
+            <li><i class="fas fa-check-circle"></i> Good Lab Practices (GLP Training)</li>
+            <li><i class="fas fa-check-circle"></i> HACCP (All Levels)</li>
+            <li><i class="fas fa-check-circle"></i> Internal Auditor Training for ISO / FSSC / OHSAS</li>
+            <li><i class="fas fa-check-circle"></i> Fire Safety and Emergency Preparedness Training</li>
+            <li><i class="fas fa-check-circle"></i> Product Recall / Allergen Handling / High Risk Material Handling</li>
+          </ul>
+          <br>
+          <button class="btn-primary" onclick="showPage('training')"><i class="fas fa-calendar-alt"></i> View Training Calendar</button>
+        </div>
+      </div>
+
+      <!-- Audits -->
+      <div id="tab-audits" class="tab-panel">
+        <div>
+          <div class="section-label"><i class="fas fa-clipboard-check"></i> Audit Services</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.6rem;font-weight:700;">Food Safety &amp; Quality Audits</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.5rem;">Food safety and quality audits are used for evaluating management systems, certifications, assessing premises and products, and confirming legal compliance.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> Internal / External – Third Party Audit</li>
+            <li><i class="fas fa-check-circle"></i> Food Safety / Compliance Audit</li>
+            <li><i class="fas fa-check-circle"></i> Inspection or Vendor Audit</li>
+            <li><i class="fas fa-check-circle"></i> Risk Assessment Audit</li>
+            <li><i class="fas fa-check-circle"></i> Third Party Manufacturing Audit</li>
+            <li><i class="fas fa-check-circle"></i> Root Cause Analysis and Corrective Action</li>
+            <li><i class="fas fa-check-circle"></i> HACCP / FSMS Audit</li>
+            <li><i class="fas fa-check-circle"></i> Fire Safety and Emergency Preparedness Audit</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Collaboration -->
+      <div id="tab-collaboration" class="tab-panel">
+        <div>
+          <div class="section-label"><i class="fas fa-handshake"></i> Institutional Collaboration</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.6rem;font-weight:700;">Institutional MoU &amp; Collaboration</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.5rem;">FRCC partners with universities, research institutions, and industry bodies through formal MoUs to advance food safety knowledge, research, training, and regulatory capacity building across India.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> MoU for Research &amp; Development collaboration</li>
+            <li><i class="fas fa-check-circle"></i> MoU for Training &amp; Academic Programs</li>
+            <li><i class="fas fa-check-circle"></i> Subject Matter Expert engagement</li>
+            <li><i class="fas fa-check-circle"></i> Internship &amp; Placement tie-ups with universities</li>
+            <li><i class="fas fa-check-circle"></i> Industry–Academia linkage programs</li>
+            <li><i class="fas fa-check-circle"></i> Joint food safety research initiatives</li>
+          </ul>
+          <br>
+          <button class="btn-primary" onclick="showPage('membership')"><i class="fas fa-handshake"></i> Learn About Membership</button>
+        </div>
+      </div>
+
+      <!-- Eat Right -->
+      <div id="tab-eatright" class="tab-panel">
+        <div>
+          <div class="section-label"><i class="fas fa-leaf"></i> Eat Right India Implementation</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.6rem;font-weight:700;">FSSAI Eat Right India Implementation</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.5rem;">FRCC actively supports FSSAI's Eat Right India initiative — transforming food systems to ensure safe, healthy, and sustainable food for all Indians.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> Eat Right Campus certification &amp; implementation</li>
+            <li><i class="fas fa-check-circle"></i> Eat Right School programs</li>
+            <li><i class="fas fa-check-circle"></i> Eat Right Workplace programs</li>
+            <li><i class="fas fa-check-circle"></i> Swachh Bharat food safety activities</li>
+            <li><i class="fas fa-check-circle"></i> Community nutrition awareness programs</li>
+            <li><i class="fas fa-check-circle"></i> FSSAI Eat Right Awards support and documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Export Import -->
+      <div id="tab-exportimport" class="tab-panel">
+        <div>
+          <div class="section-label"><i class="fas fa-ship"></i> Export Import Compliance</div>
+          <h3 style="font-family:var(--font-display);font-size:2.1rem;color:var(--navy-dark);margin-bottom:0.6rem;font-weight:700;">Food Export &amp; Import Compliance</h3>
+          <div class="title-line"></div>
+          <p style="font-size:1.1rem;color:var(--text-light);line-height:1.85;margin-bottom:1.5rem;">We fulfill your basic import/export requirements so you can focus on growing your business globally.</p>
+          <ul class="checklist">
+            <li><i class="fas fa-check-circle"></i> FSSAI Import / Export License</li>
+            <li><i class="fas fa-check-circle"></i> FSSAI Import Clearance</li>
+            <li><i class="fas fa-check-circle"></i> IEC – Import Export Code</li>
+            <li><i class="fas fa-check-circle"></i> Export Council of India Compliance</li>
+            <li><i class="fas fa-check-circle"></i> APEDA Compliance</li>
+            <li><i class="fas fa-check-circle"></i> Quality Assessment of Exported Food</li>
+            <li><i class="fas fa-check-circle"></i> EU / USA and Gulf Country Export Compliance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: FSSAI LICENSING -->
+<!-- ============================================================ -->
+<div id="page-fssai" class="page">
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h1>FSSAI Licensing</h1>
+      <div class="breadcrumb">
+        <span onclick="showPage('home')">Home</span> <span class="sep">/</span> <span class="current">FSSAI Licensing</span>
+      </div>
+    </div>
   </div>
-</section>
-
-<!-- Ecosystem -->
-<section class="section" id="ecosystem">
-  <span class="section-label reveal">The Ecosystem</span>
-  <h2 class="section-title reveal">Built for Everyone in Your School</h2>
-  <p class="section-body reveal" style="margin-bottom: 3rem;">One platform. Four perspectives. Complete alignment across every role.</p>
-
-  <div class="eco-tabs reveal">
-    <button class="eco-tab active" onclick="showEco('admin', this)">Administrators</button>
-    <button class="eco-tab" onclick="showEco('teachers', this)">Teachers</button>
-    <button class="eco-tab" onclick="showEco('principals', this)">Principals</button>
-    <button class="eco-tab" onclick="showEco('parents', this)">Parents</button>
-  </div>
-
-  <div id="eco-admin" class="eco-panel active">
-    <div class="eco-text">
-      <h3>Complete Operational Visibility</h3>
-      <p>From admissions to fee collection, every administrative function unified in one intelligent dashboard. No more switching between spreadsheets, ledgers, and disconnected tools.</p>
-      <ul class="eco-features">
-        <li>Real-time admissions tracking and enrollment analytics</li>
-        <li>Automated fee collection with overdue reminders</li>
-        <li>Staff management and payroll integration</li>
-        <li>Parent communication and notice distribution</li>
-        <li>Inventory and resource management</li>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-label"><i class="fas fa-id-card"></i> Regulatory Compliance</div>
+      <h2 class="section-title">FSSAI License &amp; <span>Registration Services</span></h2>
+      <div class="title-line"></div>
+      <div class="highlight-box">
+        <p>It is a statutory obligation to handle food intended for human consumption in a controlled and managed manner. The key requirements of the Act are that food must comply with food safety standards, must be "of the nature, substance and quality demanded", and must be correctly described and labelled. Our experts help maintain the following compliances:</p>
+      </div>
+      <ul class="checklist">
+        <li><i class="fas fa-check-circle"></i> FSSAI License — State &amp; Central License (Importer, Manufacturer, Marketer, Distributor, Storage, Transporter, Re-Packer, Relabeller and Exporter, etc.)</li>
+        <li><i class="fas fa-check-circle"></i> FSSAI Registration Certificate</li>
+        <li><i class="fas fa-check-circle"></i> Registration for —
+          <ul style="margin-top:0.3rem;margin-left:1.2rem;display:flex;flex-direction:column;gap:0.2rem;">
+            <li style="font-size:1.0rem;color:var(--text-light);">• The Shop and Establishment Act</li>
+            <li style="font-size:1.0rem;color:var(--text-light);">• Legal Metrology Act</li>
+            <li style="font-size:1.0rem;color:var(--text-light);">• Start-Up India, Make in India and MSME</li>
+          </ul>
+        </li>
+        <li><i class="fas fa-check-circle"></i> Modification / Renewal in License</li>
+        <li><i class="fas fa-check-circle"></i> Annual Return</li>
+        <li><i class="fas fa-check-circle"></i> Shelf Life Study</li>
+        <li><i class="fas fa-check-circle"></i> Product Approval</li>
       </ul>
+      <div style="margin-top:1.5rem;display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;">
+        <button class="btn-primary" onclick="showPage('contact'); prefillSubject('FSSAI License Enquiry')">
+          <i class="fas fa-envelope"></i> Contact Us for your FSSAI License
+        </button>
+      </div>
     </div>
-    <div class="eco-visual">
-      <div class="eco-card">
-        <div class="eco-card-row">
-          <div class="eco-avatar">A</div>
-          <div class="eco-card-info">
-            <h4>Admissions Pipeline</h4>
-            <p>142 inquiries, 89 applications, 64 confirmed</p>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: TRAINING CALENDAR -->
+<!-- ============================================================ -->
+<div id="page-training" class="page">
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div style="background:linear-gradient(135deg,#e8f4ff,#f0f8ff);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem 2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;">
+        <div style="width:54px;height:54px;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.3rem;flex-shrink:0;"><i class="fas fa-calendar-alt"></i></div>
+        <div><h3 style="font-family:var(--font-display);font-size:1.65rem;font-weight:700;color:var(--navy-dark);">Dynamic Training Schedule</h3><p style="font-size:1.05rem;color:var(--text-light);margin-top:3px;">Register for upcoming FRCC training programs. All registrations are confirmed via email.</p></div>
+      </div>
+      <div class="appscript-iframe-wrap">
+        <iframe src="https://script.google.com/macros/s/AKfycbybOjA3ubNy71zdhO9wu-It1QiN2QWItRDqwvLDOYY9E-k6JU9IkcSkfi_oThfgZhsp/exec" class="appscript-iframe" title="FRCC Training Registration Form"></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: LMS / E-LEARNING -->
+<!-- ============================================================ -->
+<div id="page-lms" class="page">
+  <div class="appscript-fullpage-wrap">
+    <iframe src="https://script.google.com/macros/s/AKfycbxWaAxMCOOk4N_g6Ss1loNsYkl4-xwaBqxClcEPN7JkOGIkswTIVJu9E91xgSo_M2euQg/exec" class="appscript-fullpage-iframe" title="FRCC E-learning Portal" allowfullscreen></iframe>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: PODCAST -->
+<!-- ============================================================ -->
+<div id="page-podcast" class="page">
+  <div class="appscript-fullpage-wrap">
+    <iframe src="https://script.google.com/macros/s/AKfycbwm5lK-dMtJGEjb34YvYui6WJQ_8dwHkgx8lWYXzh_MVWiT012t5cCwJjHwWpP6OqEb/exec" class="appscript-fullpage-iframe" title="FRCC Podcast" allowfullscreen></iframe>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: INTERNSHIP -->
+<!-- ============================================================ -->
+<div id="page-internship" class="page">
+  <div class="internship-hero">
+    <div class="internship-hero-inner">
+      <div class="internship-hero-grid">
+        <div>
+          <div class="govt-badge"><i class="fas fa-user-graduate"></i> FRCC Internship Program</div>
+          <h1 style="font-family:var(--font-display);font-size:2.75rem;font-weight:700;color:var(--navy-dark);margin-bottom:0.6rem;line-height:1.2;">Launch Your Career in <span style="color:var(--navy-mid);">Food Safety</span></h1>
+          <p style="font-size:1.2rem;color:var(--text-light);line-height:1.8;margin-bottom:1rem;">FRCC offers structured internships for graduates and postgraduates in Food Technology and allied sciences. Gain real-world regulatory experience, work alongside seasoned food safety experts, and build a career that matters.</p>
+          <div class="value-pills" style="margin-bottom:1.2rem;">
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Practical Exposure</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Certificate of Completion</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Industry Mentorship</span>
+            <span class="value-pill"><i class="fas fa-check-circle"></i> Career Support</span>
           </div>
-          <span class="eco-card-badge badge-green">+12%</span>
+          <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvViXj0jYMheGGFTbyYgSsj_GWPW822BuQSUPvMdlZjlzNqA/viewform" target="_blank" rel="noopener">
+              <button class="btn-primary" style="font-size:1.1rem;padding:1rem 2.4rem;"><i class="fas fa-paper-plane"></i> Apply for Internship / View Latest Brochure</button>
+            </a>
+            <button class="btn-outline-navy" onclick="document.getElementById('internship-areas').scrollIntoView({behavior:'smooth'})">
+              <i class="fas fa-th-large"></i> View Areas
+            </button>
+          </div>
         </div>
-        <div class="eco-card-row">
-          <div class="eco-avatar green">F</div>
-          <div class="eco-card-info">
-            <h4>Fee Collection</h4>
-            <p>Q1 complete, 94% on-time collection rate</p>
-          </div>
-          <span class="eco-card-badge badge-green">Healthy</span>
-        </div>
-        <div class="eco-card-row">
-          <div class="eco-avatar blue">S</div>
-          <div class="eco-card-info">
-            <h4>Staff Attendance</h4>
-            <p>48 of 52 present, 4 on approved leave</p>
-          </div>
-          <span class="eco-card-badge badge-amber">Review</span>
+        <div>
+          <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/internbanner.jpg" alt="Internship at FRCC" style="width:100%;border-radius:var(--radius-lg);object-fit:cover;height:300px;box-shadow:var(--shadow-lg);">
         </div>
       </div>
     </div>
   </div>
 
-  <div id="eco-teachers" class="eco-panel">
-    <div class="eco-text">
-      <h3>Tools That Save Time</h3>
-      <p>Stop spending hours on paperwork. Start spending time on students. Lumora handles the repetitive tasks so teachers can focus on what they do best.</p>
-      <ul class="eco-features">
-        <li>One-click attendance with automatic parent notification</li>
-        <li>Syllabus tracking with visual progress indicators</li>
-        <li>AI-generated question papers in under 30 seconds</li>
-        <li>Automated report card generation</li>
-        <li>Assignment management with digital submission</li>
-      </ul>
+  <section style="padding:2.5rem 0 1.5rem;">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-user-check"></i> Eligibility</div>
+        <h2 class="section-title">Who Can <span>Apply?</span></h2>
+        <div class="title-line center"></div>
+      </div>
+      <div class="grid-3" style="max-width:900px;margin:0 auto;">
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-flask"></i></div><div class="mv-card-title">Food Technology</div><p class="mv-card-text">B.Tech / B.Sc / M.Sc students in Food Technology or Food Science.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-dna"></i></div><div class="mv-card-title">Allied Sciences</div><p class="mv-card-text">Graduates in Biotechnology, Biochemistry, Microbiology, Agriculture, or related disciplines.</p></div>
+        <div class="mv-card"><div class="mv-card-icon"><i class="fas fa-leaf"></i></div><div class="mv-card-title">Other Relevant Fields</div><p class="mv-card-text">Nutrition &amp; Dietetics, Chemistry, Environmental Science, and other science graduates.</p></div>
+      </div>
     </div>
-    <div class="eco-visual">
-      <div class="eco-card">
-        <div style="background: linear-gradient(135deg, var(--gold-light) 0%, transparent 100%); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem;">
-          <div style="font-size: 0.65rem; color: var(--gold-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;">AI Question Paper</div>
-          <div style="font-size: 0.85rem; color: var(--charcoal); line-height: 1.6;">
-            Class 8, Mathematics, Algebra & Geometry<br>
-            <strong style="color: var(--ink);">50 Marks, 1 Hour, Generated in 28 seconds</strong>
-          </div>
+  </section>
+
+  <section id="internship-areas" class="section section-alice" style="padding-top:2rem;">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-th-large"></i> Internship Areas</div>
+        <h2 class="section-title">Available <span>Internship Areas</span></h2>
+        <div class="title-line center"></div>
+        <p class="section-subtitle">FRCC offers internships across multiple food safety and compliance domains.</p>
+      </div>
+      <div class="grid-4">
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-shield-alt"></i></div><div class="ia-title">Food Safety Management System</div><p class="ia-desc">FSMS development, implementation, HACCP principles, and food safety documentation.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-flask"></i></div><div class="ia-title">Food Testing &amp; Analysis</div><p class="ia-desc">Laboratory analysis, quality control, testing methodologies, and NABL standards.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-gavel"></i></div><div class="ia-title">Legal &amp; Regulatory Compliance</div><p class="ia-desc">FSSAI regulations, licensing, labeling laws, and compliance documentation.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-clipboard-check"></i></div><div class="ia-title">Food Safety Audits</div><p class="ia-desc">Third-party audit processes, vendor assessments, and compliance verification.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-graduation-cap"></i></div><div class="ia-title">Training &amp; Development</div><p class="ia-desc">FoSTaC program support, training design, curriculum development, and delivery.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-ship"></i></div><div class="ia-title">Export &amp; Import Compliance</div><p class="ia-desc">International food trade regulations, APEDA, IEC, and export documentation.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-leaf"></i></div><div class="ia-title">Environment &amp; Water Quality</div><p class="ia-desc">Environmental compliance, water testing, ETP/STP operations and sustainability.</p></div>
+        <div class="internship-area-card"><div class="ia-icon"><i class="fas fa-chart-bar"></i></div><div class="ia-title">Research &amp; Development</div><p class="ia-desc">Product formulation, shelf life studies, process optimization, and regulatory research.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfvViXj0jYMheGGFTbyYgSsj_GWPW822BuQSUPvMdlZjlzNqA/viewform" target="_blank" rel="noopener">
+          <button class="btn-primary" style="font-size:1.1rem;padding:1rem 2.8rem;"><i class="fas fa-paper-plane"></i> Apply for Internship / View Latest Brochure</button>
+        </a>
+        <p style="font-size:1rem;color:var(--text-light);margin-top:0.8rem;">Or email your CV to <a href="/cdn-cgi/l/email-protection#1f767179705f796d7c7c31706d78317671" style="color:var(--navy);font-weight:600;"><span class="__cf_email__" data-cfemail="b2dbdcd4ddf2d4c0d1d19cddc0d59cdbdc">[email&#160;protected]</span></a> with your area of interest</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: JOBS -->
+<!-- ============================================================ -->
+<div id="page-jobs" class="page">
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="section-head center">
+        <div class="section-label"><i class="fas fa-briefcase"></i> Careers</div>
+        <h2 class="section-title">Current Job <span>Openings</span></h2>
+        <div class="title-line center"></div>
+        <p class="section-subtitle">Browse and apply for current openings. We are always looking for passionate food scientists, regulatory experts, compliance professionals, and field auditors.</p>
+      </div>
+      <div class="appscript-iframe-wrap">
+        <iframe src="https://script.google.com/macros/s/AKfycbwumJ-3xkO643NBYQYsxyScYSkRFIa95XuQsGKW2Pma9Qe1A--d5-es3Ju5OCIgjFSL/exec" class="appscript-iframe" title="FRCC Job Portal"></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- PAGE: COMPLIANCE MANAGER -->
+<!-- ============================================================ -->
+<div id="page-compliance" class="page">
+  <div id="compliance-public" class="compliance-manager-hero">
+    <div class="compliance-manager-hero-inner">
+      <div class="section-label" style="background:rgba(255,255,255,0.1);color:var(--gold-lt);border-color:rgba(255,255,255,0.2);margin-bottom:1.2rem;"><i class="fas fa-chart-line"></i> AI-Powered Tool</div>
+      <h1>Food Safety Compliance Manager</h1>
+      <p>An intelligent, AI-based regulatory compliance management system designed to help food businesses stay fully compliant with FSSAI and other Indian food regulations — effortlessly and accurately.</p>
+      <div class="grid-3" style="max-width:700px;margin:1.5rem auto 2rem;gap:1rem;text-align:left;">
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius);padding:1.3rem;">
+          <div style="font-size:1.5rem;color:var(--gold-lt);margin-bottom:0.5rem;"><i class="fas fa-robot"></i></div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:white;margin-bottom:0.3rem;">AI-Powered</div>
+          <div style="font-size:1rem;color:rgba(255,255,255,0.65);">Intelligent regulatory guidance at your fingertips</div>
         </div>
-        <div style="display: flex; gap: 0.75rem;">
-          <div style="flex: 1; background: var(--pearl); border-radius: 10px; padding: 1rem; text-align: center;">
-            <div style="font-size: 1.35rem; font-weight: 800; color: var(--ink);">85%</div>
-            <div style="font-size: 0.7rem; color: var(--stone); margin-top: 0.25rem;">Syllabus Complete</div>
-          </div>
-          <div style="flex: 1; background: var(--pearl); border-radius: 10px; padding: 1rem; text-align: center;">
-            <div style="font-size: 1.35rem; font-weight: 800; color: var(--ink);">32h</div>
-            <div style="font-size: 0.7rem; color: var(--stone); margin-top: 0.25rem;">Time Saved Monthly</div>
-          </div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius);padding:1.3rem;">
+          <div style="font-size:1.5rem;color:var(--gold-lt);margin-bottom:0.5rem;"><i class="fas fa-sync-alt"></i></div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:white;margin-bottom:0.3rem;">Always Current</div>
+          <div style="font-size:1rem;color:rgba(255,255,255,0.65);">Updated with the latest FSSAI regulations</div>
         </div>
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius);padding:1.3rem;">
+          <div style="font-size:1.5rem;color:var(--gold-lt);margin-bottom:0.5rem;"><i class="fas fa-lock"></i></div>
+          <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:white;margin-bottom:0.3rem;">Secure &amp; Private</div>
+          <div style="font-size:1rem;color:rgba(255,255,255,0.65);">Your compliance data stays confidential</div>
+        </div>
+      </div>
+      <p style="font-size:1.1rem;color:rgba(255,255,255,0.65);margin-bottom:1.5rem;">This tool is available on subscription. To learn more or subscribe, contact us.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" style="font-size:1.1rem;padding:1rem 2.4rem;" onclick="showPage('contact'); prefillSubject('Compliance Manager Subscription')">
+          <i class="fas fa-envelope"></i> Subscribe — Contact Us
+        </button>
+        <button onclick="document.getElementById('compliance-staff-bar').scrollIntoView({behavior:'smooth'})" style="background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.35);font-family:var(--font-ui);font-weight:700;font-size:1.05rem;padding:1rem 2rem;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;transition:background .2s;">
+          <i class="fas fa-user-shield"></i> Staff Login
+        </button>
       </div>
     </div>
   </div>
 
-  <div id="eco-principals" class="eco-panel">
-    <div class="eco-text">
-      <h3>School-Wide Intelligence</h3>
-      <p>Every morning, know exactly what is happening in every classroom without opening a single spreadsheet. Visibility that drives confident leadership.</p>
-      <ul class="eco-features">
-        <li>Academic progress across all classes and subjects</li>
-        <li>Teacher performance KPIs and workload balance</li>
-        <li>Student risk detection with early warning alerts</li>
-        <li>Fee collection health and financial insights</li>
-        <li>School health score with trend analysis</li>
-      </ul>
-    </div>
-    <div class="eco-visual">
-      <div class="eco-card" style="text-align: center;">
-        <div style="font-size: 0.8rem; color: var(--stone); margin-bottom: 0.75rem;">School Health Score</div>
-        <div style="font-size: 4rem; font-weight: 900; color: var(--ink); line-height: 1; letter-spacing: -0.03em;">87<span style="font-size: 1.5rem; font-weight: 600; color: var(--stone);">/100</span></div>
-        <div style="font-size: 0.85rem; color: var(--gold-dark); font-weight: 600; margin-top: 0.75rem;">Improved 4 points from last month</div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem;">
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.75rem; color: var(--stone); font-weight: 600;">Academics</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">92</div>
-          </div>
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.75rem; color: var(--stone); font-weight: 600;">Attendance</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">78</div>
-          </div>
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.75rem; color: var(--stone); font-weight: 600;">Fees</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">89</div>
-          </div>
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.75rem; color: var(--stone); font-weight: 600;">Risks</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">12</div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div id="compliance-staff-bar" class="compliance-staff-section">
+    <span style="font-family:var(--font-ui);font-size:1rem;color:var(--text-light);">FRCC Staff Access:</span>
+    <button class="btn-staff-login" id="staffLoginBtn" onclick="handleStaffLogin()">
+      <i class="fas fa-user-shield" id="staffBtnIcon"></i>
+      <span id="staffBtnText">Staff Login</span>
+    </button>
   </div>
 
-  <div id="eco-parents" class="eco-panel">
-    <div class="eco-text">
-      <h3>Real-Time Parent Visibility</h3>
-      <p>No more waiting for parent-teacher meetings. Parents see everything, instantly. Transparency that builds trust and engagement.</p>
-      <ul class="eco-features">
-        <li>Live attendance with daily notifications</li>
-        <li>Exam results and progress reports on mobile</li>
-        <li>Assignment deadlines and submission status</li>
-        <li>School notices and emergency alerts</li>
-        <li>Direct messaging with teachers</li>
-      </ul>
-    </div>
-    <div class="eco-visual">
-      <div class="eco-card">
-        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-          <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.85rem;">R</div>
-          <div>
-            <div style="font-weight: 700; color: var(--ink); font-size: 0.95rem;">Rahul Sharma</div>
-            <div style="font-size: 0.8rem; color: var(--stone);">Class 8-A, Roll 24</div>
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.7rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.05em;">Attendance</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">94%</div>
-          </div>
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.7rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.05em;">Latest Exam</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">78/100</div>
-          </div>
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.7rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.05em;">Fee Status</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--gold-dark); margin-top: 0.25rem;">Paid</div>
-          </div>
-          <div style="background: var(--pearl); border-radius: 10px; padding: 1rem;">
-            <div style="font-size: 0.7rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.05em;">Assignments</div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: 0.25rem;">3 Pending</div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div id="compliance-iframe-wrap" style="display:none;">
+    <iframe id="complianceIframe" src="about:blank" style="width:100%;height:calc(100vh - 200px);min-height:600px;border:none;display:block;" title="FRCC Compliance Manager" allowfullscreen></iframe>
   </div>
-</section>
+</div>
 
-<!-- Core Modules -->
-<section class="modules" id="modules">
-  <div class="section section-wide">
-    <span class="section-label reveal">Core Modules</span>
-    <h2 class="section-title reveal">Everything Your School Needs</h2>
-    <p class="section-body reveal" style="margin-bottom: 3rem;">Eight integrated modules. One seamless experience. No plugins, no add-ons, no hidden costs.</p>
-    <div class="modules-grid reveal">
-      <div class="module-cell">
-        <div class="module-num">01</div>
-        <h3>Student Lifecycle</h3>
-        <p>From admission to graduation. Complete digital profiles with academic history, attendance records, and activity tracking.</p>
+
+<!-- ============================================================ -->
+<!-- PAGE: MEMBERSHIP -->
+<!-- ============================================================ -->
+<div id="page-membership" class="page">
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container" style="max-width:780px;">
+      <div class="section-label"><i class="fas fa-handshake"></i> Associate with FRCC</div>
+      <h2 class="section-title">Institutional <span>Partnership &amp; MoU</span></h2>
+      <div class="title-line"></div>
+      <p style="font-size:1.15rem;color:var(--text-light);line-height:1.85;margin-bottom:1.2rem;">FRCC welcomes institutions, universities, research bodies, and industry partners to associate with us through formal Memoranda of Understanding (MoUs). Together, we advance food safety knowledge, training, and regulatory capacity across India.</p>
+      <div class="highlight-box">
+        <p>To initiate a partnership or MoU with FRCC, please get in touch with our team. We will respond within 2 working days to discuss the collaboration in detail.</p>
       </div>
-      <div class="module-cell">
-        <div class="module-num">02</div>
-        <h3>Attendance Management</h3>
-        <p>Mark attendance in seconds. Automatic parent notification. Daily and monthly reports generated instantly.</p>
-      </div>
-      <div class="module-cell">
-        <div class="module-num">03</div>
-        <h3>Academic Planning</h3>
-        <p>Visual syllabus tracking with checklists. Principals see real-time progress across every class and subject.</p>
-      </div>
-      <div class="module-cell">
-        <div class="module-num">04</div>
-        <h3>Examination Management</h3>
-        <p>Unit tests to finals. Track scores, class averages, subject trends, and performance patterns automatically.</p>
-      </div>
-      <div class="module-cell">
-        <div class="module-num">05</div>
-        <h3>Report Generation</h3>
-        <p>Monthly, term, and annual reports auto-compiled. No manual data entry. Includes attendance, marks, and feedback.</p>
-      </div>
-      <div class="module-cell">
-        <div class="module-num">06</div>
-        <h3>Fee Management</h3>
-        <p>Track collections, pending fees, and overdue payments. Automated reminders improve collection efficiency.</p>
-      </div>
-      <div class="module-cell">
-        <div class="module-num">07</div>
-        <h3>Parent Communication</h3>
-        <p>Notices, updates, alerts, and reminders through one unified interface. Reach every parent instantly.</p>
-      </div>
-      <div class="module-cell">
-        <div class="module-num">08</div>
-        <h3>Teacher Management</h3>
-        <p>Workload tracking, performance metrics, and professional development records in one place.</p>
-      </div>
-      <div class="module-cell" style="grid-column: span 3; text-align: center; padding: 2rem;">
-        <p style="color: var(--stone); font-size: 0.9rem;">All modules are included in both plans. No additional charges.</p>
-      </div>
+      <br>
+      <button class="btn-primary" onclick="showPage('contact'); prefillSubject('Membership / MoU Enquiry')" style="font-size:1.1rem;padding:1rem 2.2rem;">
+        <i class="fas fa-envelope"></i> Contact Us to Apply
+      </button>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
-<!-- Intelligence -->
-<section class="intel" id="intelligence">
-  <div class="section">
-    <span class="section-label reveal">Academic Intelligence</span>
-    <h2 class="section-title reveal">This Is Where Lumora Becomes Different</h2>
-    <p class="section-body reveal">Not just data. Not just reports. Real intelligence that helps you act before problems grow.</p>
-    <div class="intel-grid">
-      <div class="intel-card reveal">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <h3>Student Growth Tracking</h3>
-        <p>Track academic performance, attendance trends, activity participation, and assignment completion. Identify patterns early and support students before problems grow.</p>
-      </div>
-      <div class="intel-card reveal stagger-1">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <h3>Teacher Performance Dashboard</h3>
-        <p>Track attendance, syllabus completion, student outcomes, and assignment evaluation. Create accountability while supporting teacher growth.</p>
-      </div>
-      <div class="intel-card reveal stagger-2">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3>School Intelligence Dashboard</h3>
-        <p>Every morning, see attendance status, fee collection, syllabus completion, student risk indicators, and teacher metrics. No spreadsheets. No guesswork.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- AI -->
-<section class="ai-section" id="ai">
-  <div class="section">
-    <span class="section-label reveal">Artificial Intelligence</span>
-    <h2 class="section-title reveal">AI That Saves Time</h2>
-    <p class="section-body reveal" style="margin-bottom: 4rem;">Built-in AI assistants that handle the repetitive work so your staff can focus on what matters.</p>
-
-    <div class="ai-showcase reveal">
-      <div class="ai-visual">
-        <div class="ai-frame">
-          <span class="ai-tag">AI Notice Assistant</span>
-          <div class="ai-frame-text">
-            <p style="margin-bottom: 1rem; color: var(--mist);">Input</p>
-            <p style="margin-bottom: 1.5rem; font-style: italic;">"School closed tomorrow due to heavy rain."</p>
-            <p style="margin-bottom: 1rem; color: var(--mist);">Output</p>
-            <p><strong>"Due to severe weather conditions and heavy rainfall forecast, the school will remain closed tomorrow, [Date]. All scheduled examinations and activities are postponed. Parents are advised to monitor official channels for updates."</strong></p>
+<!-- ============================================================ -->
+<!-- PAGE: CONTACT -->
+<!-- ============================================================ -->
+<div id="page-contact" class="page">
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Get In Touch</h3>
+          <p>Our regulatory experts are ready to assist you with all compliance requirements.</p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-detail-text"><strong>Head Office</strong>B3 41, Sector 23 B, Dwarka, New Delhi 110075</div>
           </div>
-          <div class="ai-frame-meta">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            Sent to 1,247 parents in 3 seconds
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-detail-text"><strong>Chandigarh Office</strong>ISBT Complex, Office No. 85, Sector 17, Chandigarh – 160017</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-detail-text"><strong>Phone</strong><a href="tel:+919911991887" style="color:rgba(255,255,255,0.82);">+91-9911991887</a></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></div>
+            <div class="contact-detail-text"><strong>WhatsApp</strong><a href="https://wa.me/919911991887" target="_blank" style="color:rgba(255,255,255,0.82);">+91-9911991887</a></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail-text"><strong>Email</strong><a href="/cdn-cgi/l/email-protection#abc2c5cdc4ebcdd9c8c885c4d9cc85c2c5" style="color:rgba(255,255,255,0.82);"><span class="__cf_email__" data-cfemail="620b0c040d22041001014c0d10054c0b0c">[email&#160;protected]</span></a></div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-clock"></i></div>
+            <div class="contact-detail-text"><strong>Working Hours</strong>Monday – Saturday: 9:00 AM – 6:00 PM</div>
+          </div>
+          <br>
+          <a href="https://wa.me/919911991887?text=Hello%20FRCC%2C%20I%20would%20like%20to%20enquire%20about%20your%20compliance%20services." target="_blank" rel="noopener" class="whatsapp-btn" style="margin-bottom:1rem;">
+            <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> Chat on WhatsApp
+          </a>
+          <div class="footer-social" style="margin-top:0.5rem;">
+            <a href="#" class="social-fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-li"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-x"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-yt"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-ig"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
-      </div>
-      <div class="ai-content">
-        <h3>Professional Communication, Instantly</h3>
-        <p>Convert simple instructions into complete, professionally formatted school circulars. Select tone, language, and distribution channel. Review and send in seconds.</p>
-        <ul class="ai-bullets">
-          <li>Multi-language support</li>
-          <li>Auto-formatting for notices, circulars, and alerts</li>
-          <li>One-click distribution across SMS, app, and email</li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="ai-showcase reverse reveal">
-      <div class="ai-visual">
-        <div class="ai-frame">
-          <span class="ai-tag">AI Question Paper Generator</span>
-          <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-            <span style="background: var(--gold-light); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; color: var(--gold-dark);">Class 8</span>
-            <span style="background: var(--gold-light); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; color: var(--gold-dark);">Mathematics</span>
-            <span style="background: var(--gold-light); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; color: var(--gold-dark);">50 Marks</span>
-            <span style="background: var(--gold-light); padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; color: var(--gold-dark);">Medium</span>
-          </div>
-          <div style="background: var(--pearl); border-radius: 12px; padding: 1.25rem; font-size: 0.85rem; color: var(--charcoal); line-height: 1.7;">
-            <strong style="color: var(--ink);">Q1.</strong> Solve the linear equation: 3x + 7 = 22<br>
-            <strong style="color: var(--ink);">Q2.</strong> Find the area of a rectangle with length 12cm and breadth 8cm.<br>
-            <strong style="color: var(--ink);">Q3.</strong> If a train travels 120km in 2 hours, what is its average speed?<br>
-            <div style="margin-top: 1rem; color: var(--gold-dark); font-weight: 600; font-size: 0.8rem;">+ 12 more questions generated in 28 seconds</div>
-          </div>
-        </div>
-      </div>
-      <div class="ai-content">
-        <h3>Question Papers in Seconds</h3>
-        <p>Select class, subject, topics, difficulty, and marks distribution. Lumora creates a complete, balanced question paper with answer key in under 30 seconds.</p>
-        <ul class="ai-bullets">
-          <li>Balanced difficulty distribution</li>
-          <li>Syllabus-aligned question selection</li>
-          <li>Complete answer key included</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="ai-showcase reveal">
-      <div class="ai-visual">
-        <div class="ai-frame">
-          <span class="ai-tag">AI Academic Insights</span>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-            <div style="background: rgba(229,57,53,0.06); border-radius: 12px; padding: 1.25rem; border-left: 3px solid var(--zovac-red);">
-              <div style="font-size: 0.7rem; color: var(--zovac-red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">At Risk</div>
-              <div style="font-weight: 700; color: var(--ink); font-size: 0.9rem;">Priya M.</div>
-              <div style="font-size: 0.8rem; color: var(--stone); margin-top: 0.25rem;">Attendance 62%, Math 45%</div>
+        <div class="contact-form-card">
+          <h3>Send Us a Message</h3>
+          <form id="contactForm" onsubmit="handleContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input type="text" id="cf_name" class="form-control" placeholder="Your full name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" id="cf_phone" class="form-control" placeholder="+91 XXXXX XXXXX">
+              </div>
             </div>
-            <div style="background: rgba(34,197,94,0.06); border-radius: 12px; padding: 1.25rem; border-left: 3px solid #7CAE7C;">
-              <div style="font-size: 0.7rem; color: #5A8A5A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Improving</div>
-              <div style="font-weight: 700; color: var(--ink); font-size: 0.9rem;">Arjun K.</div>
-              <div style="font-size: 0.8rem; color: var(--stone); margin-top: 0.25rem;">+15% this term, Science star</div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" id="cf_email" class="form-control" placeholder="your@email.com" required>
             </div>
-            <div style="background: rgba(245,158,11,0.06); border-radius: 12px; padding: 1.25rem; border-left: 3px solid #D97706;">
-              <div style="font-size: 0.7rem; color: #B45309; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Watch</div>
-              <div style="font-weight: 700; color: var(--ink); font-size: 0.9rem;">Class 7-B</div>
-              <div style="font-size: 0.8rem; color: var(--stone); margin-top: 0.25rem;">Syllabus lag: 18%</div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" id="cf_subject" class="form-control" placeholder="How can we help you?">
             </div>
-            <div style="background: rgba(201,169,110,0.1); border-radius: 12px; padding: 1.25rem; border-left: 3px solid var(--gold);">
-              <div style="font-size: 0.7rem; color: var(--gold-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Top Performer</div>
-              <div style="font-weight: 700; color: var(--ink); font-size: 0.9rem;">Neha R.</div>
-              <div style="font-size: 0.8rem; color: var(--stone); margin-top: 0.25rem;">98% attendance, 96% average</div>
+            <div class="form-group">
+              <label class="form-label">Message *</label>
+              <textarea id="cf_message" class="form-control" placeholder="Describe your compliance requirement..." required></textarea>
             </div>
+            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;">
+              <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+              <a href="https://wa.me/919911991887?text=Hello%20FRCC%2C%20I%20would%20like%20to%20enquire%20about%20your%20compliance%20services." target="_blank" rel="noopener" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> WhatsApp Us
+              </a>
+            </div>
+          </form>
+          <div id="contactSuccess" style="display:none;margin-top:1rem;" class="alert alert-info">
+            <i class="fas fa-check-circle"></i> <span>Your message has been composed. Your default email client will open — just hit send. Alternatively, email us at <a href="/cdn-cgi/l/email-protection#2f464149406f495d4c4c01405d48014641" style="color:var(--navy);font-weight:600;"><span class="__cf_email__" data-cfemail="40292e262f00263223236e2f32276e292e">[email&#160;protected]</span></a>.</span>
           </div>
         </div>
       </div>
-      <div class="ai-content">
-        <h3>See Risks Before They Become Problems</h3>
-        <p>Automatically identify students at risk, weak subjects, performance declines, and attendance issues. Act early, support effectively.</p>
-        <ul class="ai-bullets">
-          <li>Automated risk scoring for every student</li>
-          <li>Trend prediction across subjects and terms</li>
-          <li>Actionable suggestions for intervention</li>
-        </ul>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/frcc.jpg" alt="FRCC Logo">
+        <span class="footer-brand-name">FRCC</span>
+      </div>
+      <p class="footer-desc">Food Regulation and Compliance Centre (FRCC) is an independent, research and advocacy based multi-disciplinary national level scientific organization providing strength to national food regulatory frameworks and enhancing its compliance through independent scientific advice.</p>
+      <div class="footer-social">
+        <a href="#" class="social-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-li" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-x" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Pricing -->
-<section class="pricing" id="pricing">
-  <div class="section">
-    <span class="section-label reveal">Pricing</span>
-    <h2 class="section-title reveal">Simple, Transparent Pricing</h2>
-    <p class="section-body reveal" style="margin-bottom: 3rem;">No hidden fees. No per-student charges. No surprises.</p>
-    <div class="pricing-grid reveal">
-      <div class="price-card">
-        <div class="price-name">Lumora Essential</div>
-        <div class="price-desc">Ideal for schools beginning digital transformation.</div>
-        <div class="price-amount">2,999<span>/month</span></div>
-        <div class="price-period">Up to 1,500 students, 15 staff accounts</div>
-        <ul class="price-features">
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Admissions & Student Management</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Attendance & Examination</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Report Cards & Fee Management</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Parent Portal & Notices</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Teacher & Syllabus Management</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Principal Dashboard</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>AI Notice & Remark Assistant</li>
-          <li><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Unlimited AI Question Papers</li>
-          <li><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>Advanced Analytics & Risk Detection</li>
-        </ul>
-        <button class="price-btn price-btn-outline">Get Started</button>
-      </div>
-      <div class="price-card featured">
-        <div class="price-name">Lumora Intelligence</div>
-        <div class="price-desc">For schools seeking advanced automation and intelligence.</div>
-        <div class="price-amount">5,499<span>/month</span></div>
-        <div class="price-period">Up to 5,000 students, 30 staff accounts</div>
-        <ul class="price-features">
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Everything in Essential</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Unlimited AI Question Papers</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>AI Timetable Assistant</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Teacher KPI Dashboard</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Student Risk Detection</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Academic Intelligence Dashboard</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Advanced Analytics & Custom Reports</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Priority Support</li>
-        </ul>
-        <button class="price-btn price-btn-solid">Start Free Trial</button>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <div class="footer-links">
+        <span class="footer-link-item" onclick="showPage('home')">Home</span>
+        <span class="footer-link-item" onclick="showPage('about')">About Us</span>
+        <span class="footer-link-item" onclick="showPage('services')">Our Services</span>
+        <span class="footer-link-item" onclick="showPage('fssai')">FSSAI Licensing</span>
+        <span class="footer-link-item" onclick="showPage('compliance')">Compliance Manager</span>
+        <span class="footer-link-item" onclick="showPage('membership')">Membership</span>
+        <span class="footer-link-item" onclick="showPage('contact')">Contact Us</span>
       </div>
     </div>
-
-    <div class="offer reveal">
-      <h3>Founding School Program</h3>
-      <p>Limited-time launch offer. Pay for 6 months and unlock premium onboarding.</p>
-      <div class="offer-grid">
-        <div class="offer-item"><strong>1 Month Free</strong>Extra month on us</div>
-        <div class="offer-item"><strong>Free Setup</strong>Zero configuration cost</div>
-        <div class="offer-item"><strong>Free Training</strong>Complete staff onboarding</div>
-        <div class="offer-item"><strong>Free Migration</strong>All your data moved</div>
-        <div class="offer-item"><strong>3-Month Priority</strong>Dedicated support line</div>
-      </div>
-      <a href="#contact" class="btn-gold">Claim This Offer</a>
-    </div>
-  </div>
-</section>
-
-<!-- Implementation -->
-<section class="impl">
-  <div class="section">
-    <span class="section-label reveal">Implementation</span>
-    <h2 class="section-title reveal">From Decision to Go-Live</h2>
-    <p class="section-body reveal" style="margin-bottom: 2rem;">We handle the heavy lifting. You focus on running your school.</p>
-    <div class="impl-track reveal">
-      <div class="impl-step">
-        <div class="impl-dot">1</div>
-        <h4>School Onboarding</h4>
-        <p>Understanding your workflows, roles, and requirements in detail.</p>
-      </div>
-      <div class="impl-step">
-        <div class="impl-dot">2</div>
-        <h4>Data Migration</h4>
-        <p>Secure transfer of all student, staff, and academic records.</p>
-      </div>
-      <div class="impl-step">
-        <div class="impl-dot">3</div>
-        <h4>Staff Training</h4>
-        <p>Hands-on sessions for teachers, administrators, and leadership.</p>
-      </div>
-      <div class="impl-step">
-        <div class="impl-dot">4</div>
-        <h4>Testing</h4>
-        <p>Parallel run with your existing system to build confidence.</p>
-      </div>
-      <div class="impl-step">
-        <div class="impl-dot">5</div>
-        <h4>Go Live</h4>
-        <p>Full cutover with our team standing by for immediate support.</p>
+    <div class="footer-col">
+      <h5>Portals</h5>
+      <div class="footer-links">
+        <span class="footer-link-item" onclick="showPage('internship')">Internship</span>
+        <span class="footer-link-item" onclick="showPage('jobs')">Job Portal</span>
+        <span class="footer-link-item" onclick="showPage('lms')">E-learning (LMS)</span>
+        <span class="footer-link-item" onclick="showPage('podcast')">Podcast</span>
+        <span class="footer-link-item" onclick="showPage('training')">Training Calendar</span>
       </div>
     </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <div style="margin-bottom:0.8rem;">
+        <div style="font-family:var(--font-ui);font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.45);margin-bottom:0.4rem;">Delhi Office</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>B3 41, Sector 23 B, Dwarka, New Delhi 110075</span></div>
+      </div>
+      <div style="margin-bottom:0.8rem;">
+        <div style="font-family:var(--font-ui);font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.45);margin-bottom:0.4rem;">Chandigarh Office</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>ISBT Complex, Office No. 85, Sector 17, Chandigarh – 160017</span></div>
+      </div>
+      <div class="footer-contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+919911991887" style="color:rgba(255,255,255,0.62);">+91-9911991887</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp" style="color:#25D366;"></i><a href="https://wa.me/919911991887" target="_blank" style="color:rgba(255,255,255,0.62);">+91-9911991887</a></div>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="/cdn-cgi/l/email-protection#b7ded9d1d8f7d1c5d4d499d8c5d099ded9" style="color:rgba(255,255,255,0.62);"><span class="__cf_email__" data-cfemail="85ecebe3eac5e3f7e6e6abeaf7e2abeceb">[email&#160;protected]</span></a></div>
+    </div>
   </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" id="contact">
-  <h2 class="reveal">The Future of School Management Is Here</h2>
-  <p class="reveal stagger-1">Not more paperwork. Not more spreadsheets. Not more complexity. A smarter school. A connected school. An AI-native school.</p>
-  <div class="cta-buttons reveal stagger-2">
-    <a href="mailto:hello@zovac.ai" class="btn-gold">Book a Free Demo</a>
-    <a href="mailto:hello@zovac.ai" class="btn-outline-light">Contact Our Team</a>
+  <div style="border-top:1px solid rgba(255,255,255,0.10);padding:0.3rem 0;"></div>
+  <div class="footer-bottom">
+    <span>© 2015 FRCC. All rights reserved.</span>
+    <span style="font-size:0.78rem;opacity:0.55;">Food Regulation and Compliance Centre | New Delhi, India</span>
   </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-  <div class="footer-brand">
-    <img src="https://raw.githubusercontent.com/zovacai-cloud/host_image/main/lumora.jpg" alt="Lumora">
-    <span>Lumora</span>
-  </div>
-  <p>The Academic Intelligence Platform for Modern Schools</p>
-  <div class="footer-zovac">POWERED BY ZOVAC</div>
 </footer>
 
-<script>
-// Ecosystem Tabs
-function showEco(id, btn) {
-  document.querySelectorAll('.eco-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.eco-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('eco-' + id).classList.add('active');
-  btn.classList.add('active');
-}
 
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+<!-- ============================================================ -->
+<!-- JAVASCRIPT -->
+<!-- ============================================================ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const OWNER_PIN = '1234';
+  let isStaffLoggedIn = false;
+
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + pageId);
+    if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    document.querySelectorAll('.nav-link, .nav-link-internship').forEach(l => l.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + pageId);
+    if (navEl) navEl.classList.add('active');
+    document.getElementById('navLinks').classList.remove('open');
+    // Update URL hash for shareable links (prevent loop by checking first)
+    if (window.location.hash !== '#' + pageId) {
+      history.replaceState(null, null, '#' + pageId);
     }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  }
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  function scrollToId(id) {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 350);
+  }
 
-// Nav scroll effect
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-});
+  function toggleMobileNav() { document.getElementById('navLinks').classList.toggle('open'); }
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
+  function activateTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    const btn = document.querySelector('[data-tab="' + tabId + '"]');
+    const panel = document.getElementById('tab-' + tabId);
+    if (btn) btn.classList.add('active');
+    if (panel) panel.classList.add('active');
+  }
+
+  // Hero Slideshow
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const navContainer = document.getElementById('slideshowNav');
+  let slideshowTimer;
+
+  function buildDots() {
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      navContainer.appendChild(dot);
+    });
+  }
+
+  function updateSlideshow() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+    document.querySelectorAll('.slide-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  }
+
+  function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; updateSlideshow(); resetTimer(); }
+  function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; updateSlideshow(); resetTimer(); }
+  function goToSlide(idx) { currentSlide = idx; updateSlideshow(); resetTimer(); }
+  function resetTimer() { clearInterval(slideshowTimer); slideshowTimer = setInterval(nextSlide, 5000); }
+
+  buildDots();
+  slideshowTimer = setInterval(nextSlide, 5000);
+
+  // Contact Form
+  function handleContactForm(e) {
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const name    = document.getElementById('cf_name').value.trim();
+    const phone   = document.getElementById('cf_phone').value.trim();
+    const email   = document.getElementById('cf_email').value.trim();
+    const subject = document.getElementById('cf_subject').value.trim() || 'Enquiry from FRCC Website';
+    const message = document.getElementById('cf_message').value.trim();
+    const body = encodeURIComponent('Name: ' + name + '\nPhone: ' + (phone || 'Not provided') + '\nEmail: ' + email + '\n\nMessage:\n' + message);
+    window.location.href = 'mailto:info@frcc.org.in?subject=' + encodeURIComponent(subject) + '&body=' + body;
+    document.getElementById('contactSuccess').style.display = 'flex';
+    document.getElementById('contactForm').reset();
+    setTimeout(() => { document.getElementById('contactSuccess').style.display = 'none'; }, 8000);
+  }
+
+  function prefillSubject(subjectText) {
+    setTimeout(() => {
+      const el = document.getElementById('cf_subject');
+      if (el) el.value = subjectText;
+    }, 300);
+  }
+
+  // Staff Login
+  function handleStaffLogin() {
+    if (isStaffLoggedIn) { staffLogout(); } else { openModal(); }
+  }
+
+  function openModal() {
+    document.getElementById('pinModal').classList.add('open');
+    clearPinInputs();
+    document.getElementById('pinError').textContent = '';
+    setTimeout(() => document.getElementById('pin1').focus(), 100);
+  }
+
+  function closeModal() {
+    document.getElementById('pinModal').classList.remove('open');
+    clearPinInputs();
+    document.getElementById('pinError').textContent = '';
+  }
+
+  function clearPinInputs() {
+    ['pin1','pin2','pin3','pin4'].forEach(id => {
+      document.getElementById(id).value = '';
+      document.getElementById(id).classList.remove('error');
+    });
+  }
+
+  function verifyPin() {
+    const entered = ['pin1','pin2','pin3','pin4'].map(id => document.getElementById(id).value).join('');
+    if (entered.length < 4) { showPinError('Please enter all 4 digits.'); return; }
+    if (entered === OWNER_PIN) {
+      isStaffLoggedIn = true;
+      closeModal();
+      updateStaffUI(true);
+    } else {
+      showPinError('Incorrect PIN. Please try again.');
+      clearPinInputs();
+      document.getElementById('pin1').focus();
+    }
+  }
+
+  function showPinError(msg) {
+    document.getElementById('pinError').textContent = msg;
+    ['pin1','pin2','pin3','pin4'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.add('error');
+      setTimeout(() => el.classList.remove('error'), 500);
+    });
+  }
+
+  function staffLogout() {
+    isStaffLoggedIn = false;
+    updateStaffUI(false);
+    document.getElementById('complianceIframe').src = 'about:blank';
+  }
+
+  function updateStaffUI(loggedIn) {
+    const btn = document.getElementById('staffLoginBtn');
+    const icon = document.getElementById('staffBtnIcon');
+    const text = document.getElementById('staffBtnText');
+    const iframeWrap = document.getElementById('compliance-iframe-wrap');
+    if (loggedIn) {
+      btn.style.background = '#2e7d32';
+      icon.className = 'fas fa-sign-out-alt';
+      text.textContent = 'Staff Logout';
+      iframeWrap.style.display = 'block';
+      document.getElementById('complianceIframe').src = 'https://script.google.com/macros/s/AKfycbz7q_mjhDiiy1vStiUaslaEF8JzQnR8S90nBhhDc-Zo7AW2NCopcT3rzrSkdyfhSGza/exec';
+    } else {
+      btn.style.background = '';
+      icon.className = 'fas fa-user-shield';
+      text.textContent = 'Staff Login';
+      iframeWrap.style.display = 'none';
+    }
+  }
+
+  // PIN input auto-advance
+  ['pin1','pin2','pin3','pin4'].forEach((id, idx, arr) => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', function() {
+      this.value = this.value.replace(/[^0-9]/g, '').slice(-1);
+      if (this.value && idx < arr.length - 1) document.getElementById(arr[idx + 1]).focus();
+      if (idx === arr.length - 1 && this.value) setTimeout(verifyPin, 80);
+    });
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && !this.value && idx > 0) document.getElementById(arr[idx - 1]).focus();
+      if (e.key === 'Enter') verifyPin();
+    });
+    el.addEventListener('paste', function(e) {
+      e.preventDefault();
+      const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+      paste.split('').forEach((char, i) => { if (arr[idx + i]) document.getElementById(arr[idx + i]).value = char; });
+      const nextIdx = Math.min(idx + paste.length, arr.length - 1);
+      document.getElementById(arr[nextIdx]).focus();
+      if (paste.length === 4) setTimeout(verifyPin, 80);
+    });
   });
-});
+
+  document.getElementById('pinModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+
+  // ===== HASH-BASED ROUTING =====
+  // Enables shareable URLs like frcc.org.in/#internship
+  // The hash fragment is never sent to the server, so static hosting works perfectly
+  function handleHashRoute() {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById('page-' + hash)) {
+      showPage(hash);
+    } else if (!hash) {
+      showPage('home');
+    }
+  }
+  window.addEventListener('hashchange', handleHashRoute);
+  // Route on initial page load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', handleHashRoute);
+  } else {
+    handleHashRoute();
+  }
+  // ===== END HASH ROUTING =====
+
+  // Scroll-aware navbar (mobile only)
+  (function() {
+    var navbar  = document.querySelector('.navbar');
+    var fostac  = document.querySelector('.fostac-strip');
+    var lastY   = 0;
+    var ticking = false;
+    var THRESHOLD = 6;
+
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(function() {
+          if (window.innerWidth > 768) {
+            navbar.classList.remove('navbar--hidden');
+            if (fostac) fostac.style.top = '';
+            lastY = window.scrollY;
+            ticking = false;
+            return;
+          }
+          var currentY = window.scrollY;
+          var delta    = currentY - lastY;
+          if (Math.abs(delta) < THRESHOLD) { ticking = false; return; }
+          if (delta > 0 && currentY > 60) {
+            navbar.classList.add('navbar--hidden');
+            if (fostac) fostac.style.top = '0px';
+          } else {
+            navbar.classList.remove('navbar--hidden');
+            if (fostac) fostac.style.top = '';
+          }
+          lastY   = currentY;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        navbar.classList.remove('navbar--hidden');
+        if (fostac) fostac.style.top = '';
+      }
+    });
+  })();
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"6564511159ff4767a04cd5677cf1e077","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
-</html>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'sg2plzcpnl505412'},{'dcenter':'sg2'},{'cp_id':'6418490'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>
